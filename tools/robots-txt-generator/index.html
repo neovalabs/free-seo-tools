@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robots.txt Generator</title>
+<meta name="description" content="Build a robots.txt in a minute: block folders, add your sitemap and choose which AI crawlers can access your site. Free, with no sign-up.">
+<link rel="canonical" href="https://neova.app/tools/robots-txt-generator">
+<style>
+:root{color-scheme:light;--card:#FFFFFF;--ink:#0F0D1F;--line:#E2E0EC;--link:#4B3BD6;--muted:#45405C;--paper:#F7F7FA;--text:#141127;background:rgb(247, 247, 250);color:rgb(20, 17, 39)}*{box-sizing:border-box}body{margin:0;font:17px/1.55 'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;background:none;color:inherit}main{max-width:1180px;margin:0 auto;padding:32px 20px 56px}h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:0 0 10px}.lede{font-size:19px;margin:0 0 28px;max-width:70ch}a{color:var(--link,#4b3fd1)}button,input,select,textarea{font:inherit}.site{margin-top:36px;font-size:15px}
+.tkroot,.tkroot *{animation:none!important}/* a tool stays still while you use it */
+.tk{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}.tk [hidden]{display:none!important}
+.tk>div,.tkfull{padding:22px 24px;border-radius:20px;border:1px solid var(--line);background:var(--card);min-width:0}
+.tk .tko{--h2:#fff;position:sticky;top:84px;background:#1E1358;border-color:#1E1358;color:#fff}
+.tk h2,.tkfull h2{margin:0 0 16px!important;font-size:22px;line-height:1.25}.tk .tko h2{color:#fff}
+.tkf{display:block;margin:0 0 16px}.tkf>span,.tkl{display:block;margin:0 0 6px;font-size:15px;font-weight:600;color:var(--text)}.tkf small,.tkh{display:block;margin:6px 0 0;font-size:14px;line-height:1.45;color:var(--muted)}
+.tki{font:inherit;font-size:16px;width:100%;box-sizing:border-box;padding:11px 13px;border-radius:12px;border:1.5px solid #8A7FC4;background:var(--paper);color:var(--text)}
+.tki:focus-visible,.tkb:focus-visible,.tkc input:focus-visible{outline:3px solid #7B4FE0;outline-offset:2px}textarea.tki{min-height:92px;font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical}
+.tk2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.tk2 .w{grid-column:1/-1}
+.tkb{font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:9px 18px;border-radius:12px;border:1.5px solid #5B45E0;background:#5B45E0;color:#fff;cursor:pointer}.tkb:hover{background:#4A35C8}
+.tkb.s{background:transparent;color:#5B45E0}.tkb.s:hover{background:rgba(91,69,224,.1)}:root[data-theme=dark] .tkb.s{color:#C9BEFF;border-color:#A797FF}
+.tko .tkb{background:#FF7A45;border-color:#FF7A45;color:#1E1358}.tko .tkb:hover{background:#FF9468}.tko .tkb.s{background:transparent;border-color:#A797FF;color:#fff}.tko .tkb.s:hover{background:rgba(255,255,255,.12)}
+.tka{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.tkp{margin:0;padding:16px;border-radius:14px;background:#130B3D;color:#E9E4FF;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:560px;overflow:auto}
+.tkn{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}.tkn li{margin:0;padding:10px 13px;border-radius:12px;font-size:15px;line-height:1.45;background:rgba(255,255,255,.1);color:#fff;border-left:4px solid #FFB894}.tkn li.ok{border-color:#5BE3A0}
+.tks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.tks button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid #8A7FC4;background:transparent;color:var(--text);cursor:pointer}
+.tks button[aria-pressed=true]{background:#5B45E0;border-color:#5B45E0;color:#fff}.tko .tks button{color:#fff;border-color:#A797FF}.tko .tks button[aria-pressed=true]{background:#fff;border-color:#fff;color:#1E1358}
+.tkg{border:0;margin:0 0 16px;padding:0}.tkg legend{padding:0;margin:0 0 4px;font-size:16px;font-weight:600;color:var(--text)}.tkcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.tkc{display:flex;align-items:center;gap:10px;min-height:40px;font-size:15px;color:var(--text);cursor:pointer}.tkc input{width:20px;height:20px;margin:0;flex:none;accent-color:#5B45E0}.tkc i{font-style:normal;color:var(--muted)}
+.tkcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0}.tkcard{display:block;padding:20px 22px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--text);text-decoration:none}.tkcard:hover{border-color:#7B4FE0}
+.tkcard svg{display:block;width:34px;height:34px;padding:8px;box-sizing:content-box;border-radius:14px;background:#EDE8FF;color:#4A35C8;margin:0 0 14px}.tkcard b{display:block;font-size:19px;line-height:1.3;margin:0 0 6px}.tkcard span{display:block;font-size:16px;line-height:1.5;color:var(--muted)}
+.prose ol li{margin:0 0 12px}
+@media (max-width:1000px){.tk{grid-template-columns:minmax(0,1fr)}.tk .tko{position:static}.tkcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.tk>div,.tkfull{padding:18px 16px}.tk2,.tkcs,.tkcards{grid-template-columns:minmax(0,1fr)}}
+/* the site look keeps every <small> on one line; help and result lines in the tools have to wrap */
+.tkroot small{white-space:normal!important}
+
+</style>
+</head>
+<body>
+<main>
+<h1>Robots.txt File Generator</h1><p class="lede">Choose which crawlers can access your site and which folders to disallow. Copy the file, or download it.</p>
+<section class="band wrap" data-nohl><div class="tk tkroot" data-clarity-mask="true"><div><h2 id="rules">Choose Your Rules</h2><p class="tkl" id="pl">What can AI companies do with your site?</p><div class="tks" role="group" aria-labelledby="pl"><button type="button" data-p="" aria-pressed="true">Allow everything</button><button type="button" data-p="t" aria-pressed="false">Allow AI search, block training</button><button type="button" data-p="tsu" aria-pressed="false">Block all of these</button></div><fieldset class="tkg"><legend>AI Training</legend><p class="tkh" style="margin:0 0 4px">Crawl pages that can be used to train AI models. Check the ones to block.</p><div class="tkcs"><label class="tkc"><input type="checkbox" data-b="GPTBot" data-kind="t"><span>GPTBot <i>OpenAI</i></span></label><label class="tkc"><input type="checkbox" data-b="ClaudeBot" data-kind="t"><span>ClaudeBot <i>Anthropic</i></span></label><label class="tkc"><input type="checkbox" data-b="Google-Extended" data-kind="t"><span>Google-Extended <i>Google</i></span></label><label class="tkc"><input type="checkbox" data-b="Applebot-Extended" data-kind="t"><span>Applebot-Extended <i>Apple</i></span></label><label class="tkc"><input type="checkbox" data-b="CCBot" data-kind="t"><span>CCBot <i>Common Crawl</i></span></label><label class="tkc"><input type="checkbox" data-b="Amazonbot" data-kind="t"><span>Amazonbot <i>Amazon</i></span></label><label class="tkc"><input type="checkbox" data-b="Meta-ExternalAgent" data-kind="t"><span>Meta-ExternalAgent <i>Meta</i></span></label><label class="tkc"><input type="checkbox" data-b="MistralAI-Training" data-kind="t"><span>MistralAI-Training <i>Mistral</i></span></label></div></fieldset><fieldset class="tkg"><legend>AI Search</legend><p class="tkh" style="margin:0 0 4px">Crawl pages for AI search and answers. Check the ones to block.</p><div class="tkcs"><label class="tkc"><input type="checkbox" data-b="OAI-SearchBot" data-kind="s"><span>OAI-SearchBot <i>OpenAI</i></span></label><label class="tkc"><input type="checkbox" data-b="Applebot" data-kind="s"><span>Applebot <i>Apple</i></span></label><label class="tkc"><input type="checkbox" data-b="Claude-SearchBot" data-kind="s"><span>Claude-SearchBot <i>Anthropic</i></span></label><label class="tkc"><input type="checkbox" data-b="PerplexityBot" data-kind="s"><span>PerplexityBot <i>Perplexity</i></span></label><label class="tkc"><input type="checkbox" data-b="Amzn-SearchBot" data-kind="s"><span>Amzn-SearchBot <i>Amazon</i></span></label><label class="tkc"><input type="checkbox" data-b="Meta-WebIndexer" data-kind="s"><span>Meta-WebIndexer <i>Meta</i></span></label><label class="tkc"><input type="checkbox" data-b="MistralAI-Index" data-kind="s"><span>MistralAI-Index <i>Mistral</i></span></label><label class="tkc"><input type="checkbox" data-b="DuckAssistBot" data-kind="s"><span>DuckAssistBot <i>DuckDuckGo</i></span></label></div></fieldset><fieldset class="tkg"><legend>User-Triggered Fetchers</legend><p class="tkh" style="margin:0 0 4px">Fetch a page when a user asks for it. Check the ones to block.</p><div class="tkcs"><label class="tkc"><input type="checkbox" data-b="ChatGPT-User" data-kind="u"><span>ChatGPT-User <i>OpenAI</i></span></label><label class="tkc"><input type="checkbox" data-b="Claude-User" data-kind="u"><span>Claude-User <i>Anthropic</i></span></label><label class="tkc"><input type="checkbox" data-b="Perplexity-User" data-kind="u"><span>Perplexity-User <i>Perplexity</i></span></label><label class="tkc"><input type="checkbox" data-b="Amzn-User" data-kind="u"><span>Amzn-User <i>Amazon</i></span></label><label class="tkc"><input type="checkbox" data-b="Meta-ExternalFetcher" data-kind="u"><span>Meta-ExternalFetcher <i>Meta</i></span></label><label class="tkc"><input type="checkbox" data-b="MistralAI-User" data-kind="u"><span>MistralAI-User <i>Mistral</i></span></label></div></fieldset><label class="tkf"><span>Disallow these paths for all crawlers, one per line</span><textarea class="tki" id="dis" spellcheck="false" placeholder="/cart/&#10;/search/"></textarea></label><label class="tkf"><span>Allow these exceptions, one per line</span><textarea class="tki" id="alw" spellcheck="false" placeholder="/cart/help"></textarea></label><label class="tkf"><span>Sitemap URLs, one per line</span><textarea class="tki" id="map" spellcheck="false" placeholder="https://example.com/sitemap.xml"></textarea></label></div><div class="tko"><h2 id="file">Your robots.txt</h2><pre class="tkp" tabindex="0" role="region" aria-label="Your robots.txt"></pre><div class="tka"><button type="button" class="tkb" data-copy>Copy the File</button><button type="button" class="tkb s" id="dl">Download robots.txt</button></div><ul class="tkn" aria-live="polite"></ul></div></div>
+<p class="tkh" style="margin-top:14px">This tool runs in your browser. What you type isn&rsquo;t sent to us.</p></section>
+<p class="site">Online version: <a href="https://neova.app/tools/robots-txt-generator">neova.app/tools/robots-txt-generator</a></p>
+</main>
+<script>
+(function(){var root=document.querySelector('.tkroot');function $(s,e){return (e||root).querySelector(s);}function $$(s,e){return Array.prototype.slice.call((e||root).querySelectorAll(s));}
+function mk(t,x,c){var e=document.createElement(t);if(x!==null&&x!==undefined){e.textContent=x;}if(c){e.className=c;}return e;}
+function lines(s){return s.split(/\r?\n/).map(function(x){return x.trim();}).filter(Boolean);}
+function web(s){if(!/^https?:\/\/\S+$/i.test(s)){return false;}try{var u=new URL(s);return /^https?:$/.test(u.protocol)&&u.hostname.indexOf('.')>0;}catch(e){return false;}}
+function xml(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function notes(L,ok){var u=$('.tkn');u.textContent='';L.forEach(function(x){u.appendChild(mk('li',x));});if(!L.length&&ok){u.appendChild(mk('li',ok,'ok'));}}
+$$('[data-copy]').forEach(function(b){var was=b.textContent;b.addEventListener('click',function(){var p=$('.tkp'),done=function(t){b.textContent=t;setTimeout(function(){b.textContent=was;},1800);};
+function pick(){var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r);done('Selected, now copy');}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(p.textContent).then(function(){done('Copied');},pick);}else{pick();}});});
+var B=$$('[data-b]'),P=$$('[data-p]');
+function make(){var N=[],o=['User-agent: *'],d=lines($('#dis').value),a=lines($('#alw').value),s=lines($('#map').value),off=B.filter(function(i){return i.checked;});
+function path(x){if(/^https?:/i.test(x)){N.push('\u201c'+x+'\u201d is a full URL. Use only the part after the domain, like /cart/.');}else if(!/^[\/*]/.test(x)){N.push('\u201c'+x+'\u201d needs to start with a slash, or crawlers may ignore the rule.');}}
+d.forEach(function(x){path(x);if(x==='/'||x==='/*'||x==='*'){N.unshift('\u201c'+x+'\u201d keeps every crawler out of the whole site, Google included.');}o.push('Disallow: '+x);});a.forEach(function(x){path(x);o.push('Allow: '+x);});if(!d.length&&!a.length){o.push('Disallow:');}
+if(off.length){o.push('');off.forEach(function(i){o.push('User-agent: '+i.getAttribute('data-b'));});o.push('Disallow: /');}
+if(s.length){o.push('');s.forEach(function(x){if(!web(x)){N.push('\u201c'+x+'\u201d needs to be the sitemap\u2019s full URL, with https://.');}o.push('Sitemap: '+x);});}
+if(off.some(function(i){return i.getAttribute('data-kind')==='u';})){N.push('Some companies say their user-triggered fetchers may not follow robots.txt.');}
+if(off.some(function(i){return i.getAttribute('data-b')==='Applebot';})){N.push('Blocking Applebot also keeps your pages out of search results in Siri, Spotlight and Safari. To opt out of AI training only, block Applebot-Extended.');}
+if(off.some(function(i){return i.getAttribute('data-b')==='Google-Extended';})){N.push('Blocking Google-Extended also tells Google not to use your pages in Gemini\u2019s answers. It doesn\u2019t change Google Search or its AI Overviews.');}
+$('.tkp').textContent=o.join('\n')+'\n';notes(N,'Upload it to your site\u2019s root folder, so it loads at yoursite.com/robots.txt.');
+P.forEach(function(p){var k=p.getAttribute('data-p');p.setAttribute('aria-pressed',String(B.every(function(i){return i.checked===(k.indexOf(i.getAttribute('data-kind'))>-1);})));});}
+P.forEach(function(p){p.addEventListener('click',function(){var k=p.getAttribute('data-p');B.forEach(function(i){i.checked=k.indexOf(i.getAttribute('data-kind'))>-1;});make();});});
+root.addEventListener('input',make);root.addEventListener('change',make);
+$('#dl').addEventListener('click',function(){var a=document.createElement('a'),u=URL.createObjectURL(new Blob([$('.tkp').textContent],{type:'text/plain'}));a.href=u;a.download='robots.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},1000);});make();
+})();
+</script>
+</body>
+</html>

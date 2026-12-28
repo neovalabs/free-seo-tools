@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schema Markup Generator</title>
+<meta name="description" content="Generate JSON-LD for an article, local business, product, company or person. Fill in the fields and copy the code. Free, with no sign-up.">
+<link rel="canonical" href="https://neova.app/tools/schema-markup-generator">
+<style>
+:root{color-scheme:light;--card:#FFFFFF;--ink:#0F0D1F;--line:#E2E0EC;--link:#4B3BD6;--muted:#45405C;--paper:#F7F7FA;--text:#141127;background:rgb(247, 247, 250);color:rgb(20, 17, 39)}*{box-sizing:border-box}body{margin:0;font:17px/1.55 'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;background:none;color:inherit}main{max-width:1180px;margin:0 auto;padding:32px 20px 56px}h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:0 0 10px}.lede{font-size:19px;margin:0 0 28px;max-width:70ch}a{color:var(--link,#4b3fd1)}button,input,select,textarea{font:inherit}.site{margin-top:36px;font-size:15px}
+.tkroot,.tkroot *{animation:none!important}/* a tool stays still while you use it */
+.tk{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}.tk [hidden]{display:none!important}
+.tk>div,.tkfull{padding:22px 24px;border-radius:20px;border:1px solid var(--line);background:var(--card);min-width:0}
+.tk .tko{--h2:#fff;position:sticky;top:84px;background:#1E1358;border-color:#1E1358;color:#fff}
+.tk h2,.tkfull h2{margin:0 0 16px!important;font-size:22px;line-height:1.25}.tk .tko h2{color:#fff}
+.tkf{display:block;margin:0 0 16px}.tkf>span,.tkl{display:block;margin:0 0 6px;font-size:15px;font-weight:600;color:var(--text)}.tkf small,.tkh{display:block;margin:6px 0 0;font-size:14px;line-height:1.45;color:var(--muted)}
+.tki{font:inherit;font-size:16px;width:100%;box-sizing:border-box;padding:11px 13px;border-radius:12px;border:1.5px solid #8A7FC4;background:var(--paper);color:var(--text)}
+.tki:focus-visible,.tkb:focus-visible,.tkc input:focus-visible{outline:3px solid #7B4FE0;outline-offset:2px}textarea.tki{min-height:92px;font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical}
+.tk2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.tk2 .w{grid-column:1/-1}
+.tkb{font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:9px 18px;border-radius:12px;border:1.5px solid #5B45E0;background:#5B45E0;color:#fff;cursor:pointer}.tkb:hover{background:#4A35C8}
+.tkb.s{background:transparent;color:#5B45E0}.tkb.s:hover{background:rgba(91,69,224,.1)}:root[data-theme=dark] .tkb.s{color:#C9BEFF;border-color:#A797FF}
+.tko .tkb{background:#FF7A45;border-color:#FF7A45;color:#1E1358}.tko .tkb:hover{background:#FF9468}.tko .tkb.s{background:transparent;border-color:#A797FF;color:#fff}.tko .tkb.s:hover{background:rgba(255,255,255,.12)}
+.tka{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.tkp{margin:0;padding:16px;border-radius:14px;background:#130B3D;color:#E9E4FF;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:560px;overflow:auto}
+.tkn{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}.tkn li{margin:0;padding:10px 13px;border-radius:12px;font-size:15px;line-height:1.45;background:rgba(255,255,255,.1);color:#fff;border-left:4px solid #FFB894}.tkn li.ok{border-color:#5BE3A0}
+.tks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.tks button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid #8A7FC4;background:transparent;color:var(--text);cursor:pointer}
+.tks button[aria-pressed=true]{background:#5B45E0;border-color:#5B45E0;color:#fff}.tko .tks button{color:#fff;border-color:#A797FF}.tko .tks button[aria-pressed=true]{background:#fff;border-color:#fff;color:#1E1358}
+.tkg{border:0;margin:0 0 16px;padding:0}.tkg legend{padding:0;margin:0 0 4px;font-size:16px;font-weight:600;color:var(--text)}.tkcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.tkc{display:flex;align-items:center;gap:10px;min-height:40px;font-size:15px;color:var(--text);cursor:pointer}.tkc input{width:20px;height:20px;margin:0;flex:none;accent-color:#5B45E0}.tkc i{font-style:normal;color:var(--muted)}
+.tkcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0}.tkcard{display:block;padding:20px 22px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--text);text-decoration:none}.tkcard:hover{border-color:#7B4FE0}
+.tkcard svg{display:block;width:34px;height:34px;padding:8px;box-sizing:content-box;border-radius:14px;background:#EDE8FF;color:#4A35C8;margin:0 0 14px}.tkcard b{display:block;font-size:19px;line-height:1.3;margin:0 0 6px}.tkcard span{display:block;font-size:16px;line-height:1.5;color:var(--muted)}
+.prose ol li{margin:0 0 12px}
+@media (max-width:1000px){.tk{grid-template-columns:minmax(0,1fr)}.tk .tko{position:static}.tkcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.tk>div,.tkfull{padding:18px 16px}.tk2,.tkcs,.tkcards{grid-template-columns:minmax(0,1fr)}}
+/* the site look keeps every <small> on one line; help and result lines in the tools have to wrap */
+.tkroot small{white-space:normal!important}
+
+</style>
+</head>
+<body>
+<main>
+<h1>Schema Markup Generator</h1><p class="lede">Pick a schema type and fill in what you have. The JSON-LD updates as you type.</p>
+<section class="band wrap" data-nohl><div class="tk tkroot" data-clarity-mask="true"><div><h2 id="fill">Enter the Page Details</h2><label class="tkf"><span>Schema type</span><select class="tki" id="ty"><option value="Article">An article or blog post</option><option value="LocalBusiness">A local business</option><option value="Product">A product</option><option value="Organization">A company or organization</option><option value="Person">A person</option><option value="WebPage">Other web page</option></select></label><div class="tk2" id="fs"></div></div><div class="tko"><h2 id="code">Your JSON-LD</h2><pre class="tkp" tabindex="0" role="region" aria-label="Your JSON-LD"></pre><div class="tka"><button type="button" class="tkb" data-copy>Copy the Code</button><a class="tkb s" style="text-decoration:none" href="https://search.google.com/test/rich-results" target="_blank" rel="noopener">Open Google&rsquo;s Test</a></div><ul class="tkn" aria-live="polite"></ul></div></div>
+<p class="tkh" style="margin-top:14px">This tool runs in your browser. What you type isn&rsquo;t sent to us.</p></section>
+<p class="site">Online version: <a href="https://neova.app/tools/schema-markup-generator">neova.app/tools/schema-markup-generator</a></p>
+</main>
+<script>
+(function(){var root=document.querySelector('.tkroot');function $(s,e){return (e||root).querySelector(s);}function $$(s,e){return Array.prototype.slice.call((e||root).querySelectorAll(s));}
+function mk(t,x,c){var e=document.createElement(t);if(x!==null&&x!==undefined){e.textContent=x;}if(c){e.className=c;}return e;}
+function lines(s){return s.split(/\r?\n/).map(function(x){return x.trim();}).filter(Boolean);}
+function web(s){if(!/^https?:\/\/\S+$/i.test(s)){return false;}try{var u=new URL(s);return /^https?:$/.test(u.protocol)&&u.hostname.indexOf('.')>0;}catch(e){return false;}}
+function xml(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function notes(L,ok){var u=$('.tkn');u.textContent='';L.forEach(function(x){u.appendChild(mk('li',x));});if(!L.length&&ok){u.appendChild(mk('li',ok,'ok'));}}
+$$('[data-copy]').forEach(function(b){var was=b.textContent;b.addEventListener('click',function(){var p=$('.tkp'),done=function(t){b.textContent=t;setTimeout(function(){b.textContent=was;},1800);};
+function pick(){var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r);done('Selected, now copy');}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(p.textContent).then(function(){done('Copied');},pick);}else{pick();}});});
+var U='url',D='date',L='lines',S='select',W=1;
+var F={Article:[['@type','Kind of article',S,['Article','BlogPosting','NewsArticle']],['headline','Headline','','How to Fix a Leaking Tap',W],['author','Author','','Ana Ruiz'],['authorUrl','Author page',U,'https://example.com/ana'],['publisher','Publisher','','Example Magazine'],['datePublished','Date published',D],['dateModified','Date updated',D],['image','Image URLs, one per line',L,'https://example.com/tap.jpg',W],['description','Description','','One or two sentences about the article',W]],
+LocalBusiness:[['@type','Kind of business',S,['LocalBusiness','AutoRepair','BeautySalon','Dentist','HomeAndConstructionBusiness','Hotel','LegalService','RealEstateAgent','Restaurant','Store']],['name','Name','','Example Plumbing'],['streetAddress','Street address','','12 Main Street',W],['addressLocality','City','','Austin'],['addressRegion','State or region','','TX'],['postalCode','Postal code','','78701'],['addressCountry','Country, two letters','','US'],['telephone','Phone','','+1 512 555 0100'],['priceRange','Price range','','$$'],['url','Website',U,'https://example.com/',W],['hours','Opening hours, one line per group of days',L,'Mo-Fr 09:00-17:00\nSa 10:00-14:00',W]],
+Product:[['name','Product name','','Trail Running Shoe',W],['description','Description','','What it is and who it is for',W],['brand','Brand','','Example'],['sku','SKU','','TRS-42'],['price','Price, numbers only','','89.00'],['priceCurrency','Currency, three letters','','USD'],['availability','Availability',S,['','InStock','OutOfStock','PreOrder','BackOrder','Discontinued']],['url','Product page',U,'https://example.com/shoe'],['image','Image URLs, one per line',L,'https://example.com/shoe.jpg',W]],
+Organization:[['name','Name','','Example Inc.'],['url','Website',U,'https://example.com/'],['logo','Logo URL',U,'https://example.com/logo.png'],['email','Email','','hello@example.com'],['telephone','Phone','','+1 512 555 0100'],['description','Description','','What the company does'],['sameAs','Profiles elsewhere, one per line',L,'https://www.linkedin.com/company/example',W]],
+Person:[['name','Name','','Ana Ruiz'],['jobTitle','Job title','','Head of SEO'],['worksFor','Company','','Example Inc.'],['email','Email','','ana@example.com'],['url','Page about the person',U,'https://example.com/ana'],['image','Photo URL',U,'https://example.com/ana.jpg'],['sameAs','Profiles elsewhere, one per line',L,'https://www.linkedin.com/in/example',W]],
+WebPage:[['name','Page title','','Shipping and Returns'],['url','Page URL',U,'https://example.com/shipping'],['description','Description','','What the page covers',W],['lastReviewed','Last reviewed',D]]};
+var DAY={Mo:'Monday',Tu:'Tuesday',We:'Wednesday',Th:'Thursday',Fr:'Friday',Sa:'Saturday',Su:'Sunday'},DK=Object.keys(DAY),ty=$('#ty'),fs=$('#fs'),kept={},busy=false;
+function draw(){busy=true;fs.textContent='';busy=false;F[ty.value].forEach(function(f){var l=mk('label',null,'tkf'+(f[4]?' w':'')),i;l.appendChild(mk('span',f[1]));if(f[2]===S){i=mk('select');f[3].forEach(function(o){var x=mk('option',o.replace(/([a-z])([A-Z])/g,'$1 $2')||'Not set');x.value=o;i.appendChild(x);});}else{i=mk(f[2]===L?'textarea':'input');if(f[2]===D){i.type='date';}else{if(f[2]===U){i.inputMode='url';}i.placeholder=f[3];}}
+i.className='tki';i.setAttribute('data-k',f[0]);i.value=kept[ty.value+f[0]]||(f[2]===S?f[3][0]:'');l.appendChild(i);fs.appendChild(l);});make();}
+function hours(v,N){var H=[];lines(v).forEach(function(x){var m=/^(Mo|Tu|We|Th|Fr|Sa|Su)(?:\s*-\s*(Mo|Tu|We|Th|Fr|Sa|Su))?\s+([01]\d|2[0-3]):([0-5]\d)\s*-\s*([01]\d|2[0-3]):([0-5]\d)$/i.exec(x);if(!m){N.push('We couldn\u2019t read these hours: \u201c'+x+'\u201d. Write them like Mo-Fr 09:00-17:00.');return;}
+var c=function(s){return DK.indexOf(s[0].toUpperCase()+s[1].toLowerCase());},a=c(m[1]),b=m[2]?c(m[2]):a,d=[];for(var i=a;;i=(i+1)%7){d.push(DAY[DK[i]]);if(i===b){break;}}H.push({'@type':'OpeningHoursSpecification',dayOfWeek:d,opens:m[3]+':'+m[4],closes:m[5]+':'+m[6]});});return H;}
+function make(){if(busy){return;}var t=ty.value,v={},N=[],o={'@context':'https://schema.org','@type':t};$$('[data-k]',fs).forEach(function(i){v[i.getAttribute('data-k')]=i.value.trim();kept[t+i.getAttribute('data-k')]=i.value;});
+F[t].forEach(function(f){var k=f[0],x=v[k];if(!x){return;}if(f[2]===U&&!web(x)){N.push(f[1]+' needs a full URL that starts with https://.');}
+if(f[2]===L&&k!=='hours'){var a=lines(x);a.forEach(function(q){if(!web(q)){N.push('\u201c'+q+'\u201d needs to be a full URL that starts with https://.');}});o[k]=a.length>1?a:a[0];}
+else if(['author','authorUrl','publisher','brand','worksFor','streetAddress','addressLocality','addressRegion','postalCode','addressCountry','hours','price','priceCurrency','availability'].indexOf(k)<0){o[k]=x;}});
+if(v.author){o.author={'@type':'Person',name:v.author};if(v.authorUrl){o.author.url=v.authorUrl;}}else if(v.authorUrl){N.push('Add the author\u2019s name to go with the author page.');}
+if(v.publisher){o.publisher={'@type':'Organization',name:v.publisher};}if(v.worksFor){o.worksFor={'@type':'Organization',name:v.worksFor};}if(v.brand){o.brand={'@type':'Brand',name:v.brand};}
+if(v.datePublished&&v.dateModified&&v.dateModified<v.datePublished){N.push('The update date is earlier than the publish date.');}
+if(t==='LocalBusiness'){var A={'@type':'PostalAddress'},n=0;['streetAddress','addressLocality','addressRegion','postalCode','addressCountry'].forEach(function(k){if(v[k]){A[k]=k==='addressCountry'?v[k].toUpperCase():v[k];n++;}});if(n){o.address=A;}if(v.addressCountry&&!/^[a-z]{2}$/i.test(v.addressCountry)){N.push('Write the country as two letters, like US or FR.');}
+var H=hours(v.hours||'',N);if(H.length){o.openingHoursSpecification=H;}if(!v.name||!n){N.push('Google requires a name and an address for a local business.');}}
+if(t==='Product'){if(v.price||v.availability){o.offers={'@type':'Offer'};if(v.price){o.offers.price=v.price;}if(v.priceCurrency){o.offers.priceCurrency=v.priceCurrency.toUpperCase();}if(v.availability){o.offers.availability='https://schema.org/'+v.availability;}if(v.url){o.offers.url=v.url;}}
+if(v.price&&!/^\d+(\.\d+)?$/.test(v.price)){N.push('Write the price as a plain number, like 89.00, with no symbol or comma.');}if(v.price&&!/^[a-z]{3}$/i.test(v.priceCurrency)){N.push('Add the currency as three letters, like USD.');}
+if(v.priceCurrency&&!v.price){N.push('Add a price to go with the currency.');}
+if(!v.name){N.push('Google requires the product\u2019s name.');}if(!v.price){N.push('Google also needs a price, a review or a rating to show product details. This tool writes the price.');}}
+var j=JSON.stringify(o,null,2).replace(/</g,'\\u003c');$('.tkp').textContent='<script type="application/ld+json">\n'+j+'\n<\/script>';var some=F[t].some(function(f){return f[2]!==S&&v[f[0]];});notes(some?N:['Start typing and the code fills in here. Empty fields are left out.'],'Nothing missing that this tool checks. Test the page with Google before you rely on it.');}
+ty.addEventListener('change',draw);fs.addEventListener('input',make);fs.addEventListener('change',make);draw();
+})();
+</script>
+</body>
+</html>

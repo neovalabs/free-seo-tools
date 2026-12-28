@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Result Preview</title>
+<meta name="description" content="Preview your title and meta description on Google desktop and mobile results, and see where they get truncated. Free, with no sign-up.">
+<link rel="canonical" href="https://neova.app/tools/serp-preview">
+<style>
+:root{color-scheme:light;--card:#FFFFFF;--ink:#0F0D1F;--line:#E2E0EC;--link:#4B3BD6;--muted:#45405C;--paper:#F7F7FA;--text:#141127;background:rgb(247, 247, 250);color:rgb(20, 17, 39)}*{box-sizing:border-box}body{margin:0;font:17px/1.55 'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;background:none;color:inherit}main{max-width:1180px;margin:0 auto;padding:32px 20px 56px}h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:0 0 10px}.lede{font-size:19px;margin:0 0 28px;max-width:70ch}a{color:var(--link,#4b3fd1)}button,input,select,textarea{font:inherit}.site{margin-top:36px;font-size:15px}
+.tkroot,.tkroot *{animation:none!important}/* a tool stays still while you use it */
+.tk{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}.tk [hidden]{display:none!important}
+.tk>div,.tkfull{padding:22px 24px;border-radius:20px;border:1px solid var(--line);background:var(--card);min-width:0}
+.tk .tko{--h2:#fff;position:sticky;top:84px;background:#1E1358;border-color:#1E1358;color:#fff}
+.tk h2,.tkfull h2{margin:0 0 16px!important;font-size:22px;line-height:1.25}.tk .tko h2{color:#fff}
+.tkf{display:block;margin:0 0 16px}.tkf>span,.tkl{display:block;margin:0 0 6px;font-size:15px;font-weight:600;color:var(--text)}.tkf small,.tkh{display:block;margin:6px 0 0;font-size:14px;line-height:1.45;color:var(--muted)}
+.tki{font:inherit;font-size:16px;width:100%;box-sizing:border-box;padding:11px 13px;border-radius:12px;border:1.5px solid #8A7FC4;background:var(--paper);color:var(--text)}
+.tki:focus-visible,.tkb:focus-visible,.tkc input:focus-visible{outline:3px solid #7B4FE0;outline-offset:2px}textarea.tki{min-height:92px;font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical}
+.tk2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.tk2 .w{grid-column:1/-1}
+.tkb{font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:9px 18px;border-radius:12px;border:1.5px solid #5B45E0;background:#5B45E0;color:#fff;cursor:pointer}.tkb:hover{background:#4A35C8}
+.tkb.s{background:transparent;color:#5B45E0}.tkb.s:hover{background:rgba(91,69,224,.1)}:root[data-theme=dark] .tkb.s{color:#C9BEFF;border-color:#A797FF}
+.tko .tkb{background:#FF7A45;border-color:#FF7A45;color:#1E1358}.tko .tkb:hover{background:#FF9468}.tko .tkb.s{background:transparent;border-color:#A797FF;color:#fff}.tko .tkb.s:hover{background:rgba(255,255,255,.12)}
+.tka{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.tkp{margin:0;padding:16px;border-radius:14px;background:#130B3D;color:#E9E4FF;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:560px;overflow:auto}
+.tkn{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}.tkn li{margin:0;padding:10px 13px;border-radius:12px;font-size:15px;line-height:1.45;background:rgba(255,255,255,.1);color:#fff;border-left:4px solid #FFB894}.tkn li.ok{border-color:#5BE3A0}
+.tks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.tks button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid #8A7FC4;background:transparent;color:var(--text);cursor:pointer}
+.tks button[aria-pressed=true]{background:#5B45E0;border-color:#5B45E0;color:#fff}.tko .tks button{color:#fff;border-color:#A797FF}.tko .tks button[aria-pressed=true]{background:#fff;border-color:#fff;color:#1E1358}
+.tkg{border:0;margin:0 0 16px;padding:0}.tkg legend{padding:0;margin:0 0 4px;font-size:16px;font-weight:600;color:var(--text)}.tkcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.tkc{display:flex;align-items:center;gap:10px;min-height:40px;font-size:15px;color:var(--text);cursor:pointer}.tkc input{width:20px;height:20px;margin:0;flex:none;accent-color:#5B45E0}.tkc i{font-style:normal;color:var(--muted)}
+.tkcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0}.tkcard{display:block;padding:20px 22px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--text);text-decoration:none}.tkcard:hover{border-color:#7B4FE0}
+.tkcard svg{display:block;width:34px;height:34px;padding:8px;box-sizing:content-box;border-radius:14px;background:#EDE8FF;color:#4A35C8;margin:0 0 14px}.tkcard b{display:block;font-size:19px;line-height:1.3;margin:0 0 6px}.tkcard span{display:block;font-size:16px;line-height:1.5;color:var(--muted)}
+.prose ol li{margin:0 0 12px}
+@media (max-width:1000px){.tk{grid-template-columns:minmax(0,1fr)}.tk .tko{position:static}.tkcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.tk>div,.tkfull{padding:18px 16px}.tk2,.tkcs,.tkcards{grid-template-columns:minmax(0,1fr)}}
+/* the site look keeps every <small> on one line; help and result lines in the tools have to wrap */
+.tkroot small{white-space:normal!important}
+.tk.sv{grid-template-columns:minmax(0,1fr) minmax(0,692px)}.svw{overflow-x:auto;border-radius:14px;background:#fff;padding:20px 22px}.svw:focus-visible{outline:3px solid #FF7A45;outline-offset:3px}.svb{width:600px;font-family:Arial,sans-serif;color:#1f1f1f}.svb p{margin:0;max-width:none}.svs{display:flex;align-items:center;gap:12px;margin:0 0 6px}.svs i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#EDE8FF;color:#4A35C8;font:700 14px Arial,sans-serif;flex:none}.svs span{min-width:0}.svs b,.svs em{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-style:normal;font-weight:400;font-size:14px;line-height:1.35}.svs em{font-size:12px;color:#4d5156}
+.svb .svt{font-size:20px;line-height:1.3;color:#1a0dab;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.svb .svd{margin-top:4px;font-size:14px;line-height:1.58;color:#4d5156;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.svb.p{width:328px}.svb.p .svt{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.svb.p .svd{-webkit-line-clamp:3}@media (max-width:1250px){.tk.sv{grid-template-columns:minmax(0,1fr)}.sv .tko{position:static}}@media (max-width:620px){.svw{padding:16px 12px}.svb.p{width:100%}}
+
+</style>
+</head>
+<body>
+<main>
+<h1>Google Result Preview</h1><p class="lede">Enter a title and meta description to see where Google may truncate them on desktop and mobile.</p>
+<section class="band wrap" data-nohl><div class="tk sv tkroot" data-clarity-mask="true"><div><h2 id="text">Write Your Title and Description</h2><label class="tkf"><span>Title</span><input class="tki" id="ti" value="How to Fix a Leaking Tap in 10 Minutes | Example Plumbing"><small id="tn"></small></label><label class="tkf"><span>Description</span><textarea class="tki" id="de" style="font:inherit;font-size:16px">A dripping tap is usually a worn washer. See the four tools you need, how to shut off the water, and how to swap the washer without calling a plumber.</textarea><small id="dn"></small></label><div class="tk2"><label class="tkf"><span>Page URL</span><input class="tki" id="ur" inputmode="url" value="https://example.com/guides/leaking-tap"></label><label class="tkf"><span>Site name</span><input class="tki" id="si" value="Example Plumbing"></label></div></div><div class="tko"><h2 id="result">Google Preview</h2><div class="tks" role="group" aria-label="Screen"><button type="button" data-v="d" aria-pressed="true">Desktop</button><button type="button" data-v="p" aria-pressed="false">Mobile</button></div><div class="svw" tabindex="0" role="region" aria-label="Preview"><div class="svb"><div class="svs"><i aria-hidden="true"></i><span><b></b><em></em></span></div><p class="svt"></p><p class="svd"></p></div></div><ul class="tkn" aria-live="polite"></ul></div></div>
+<p class="tkh" style="margin-top:14px">This tool runs in your browser. What you type isn&rsquo;t sent to us. It&rsquo;s a close estimate: Google changes its layout often and doesn&rsquo;t publish exact widths.</p></section>
+<p class="site">Online version: <a href="https://neova.app/tools/serp-preview">neova.app/tools/serp-preview</a></p>
+</main>
+<script>
+(function(){var root=document.querySelector('.tkroot');function $(s,e){return (e||root).querySelector(s);}function $$(s,e){return Array.prototype.slice.call((e||root).querySelectorAll(s));}
+function mk(t,x,c){var e=document.createElement(t);if(x!==null&&x!==undefined){e.textContent=x;}if(c){e.className=c;}return e;}
+function lines(s){return s.split(/\r?\n/).map(function(x){return x.trim();}).filter(Boolean);}
+function web(s){if(!/^https?:\/\/\S+$/i.test(s)){return false;}try{var u=new URL(s);return /^https?:$/.test(u.protocol)&&u.hostname.indexOf('.')>0;}catch(e){return false;}}
+function xml(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function notes(L,ok){var u=$('.tkn');u.textContent='';L.forEach(function(x){u.appendChild(mk('li',x));});if(!L.length&&ok){u.appendChild(mk('li',ok,'ok'));}}
+$$('[data-copy]').forEach(function(b){var was=b.textContent;b.addEventListener('click',function(){var p=$('.tkp'),done=function(t){b.textContent=t;setTimeout(function(){b.textContent=was;},1800);};
+function pick(){var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r);done('Selected, now copy');}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(p.textContent).then(function(){done('Copied');},pick);}else{pick();}});});
+var b=$('.svb'),ti=$('#ti'),de=$('#de'),ur=$('#ur'),si=$('#si');
+function n(x,w){return x+' '+w+(x===1?'':'s');}
+function make(){var N=[],t=ti.value.trim(),d=de.value.trim(),u=ur.value.trim(),h='example.com',p=[],T=$('.svt'),X=$('.svd');try{var q=new URL(/^https?:/i.test(u)?u:'https://'+u);h=q.hostname.replace(/^www\./,'');p=q.pathname.split('/').filter(Boolean).map(function(s){try{return decodeURIComponent(s);}catch(e){return s;}});}catch(e){N.push('Check the page URL.');}
+var s=si.value.trim()||h;$('.svs i').textContent=s.charAt(0).toUpperCase();$('.svs b').textContent=s;$('.svs em').textContent=['https://'+h].concat(p).join(' \u203a ');T.textContent=t||'Your title';X.textContent=d||'Your description';
+$('#tn').textContent=n(t.length,'character');$('#dn').textContent=n(d.length,'character');var phone=b.classList.contains('p');
+if(!t){N.push('Without a title, Google picks its own from the page.');}else if(T.scrollWidth>T.clientWidth+1||T.scrollHeight>T.clientHeight+2){N.push('The title is too long for this device, so Google may truncate it. Put the main keywords first.');}
+if(!d){N.push('Without a description, Google takes text from the page.');}else if(X.scrollHeight>X.clientHeight+2){N.push('The description runs past '+(phone?'three':'two')+' lines, so Google may truncate it.');}
+notes(N,'Both fit on '+(phone?'mobile.':'desktop.'));}
+function view(v){b.classList.toggle('p',v==='p');$$('[data-v]').forEach(function(c){c.setAttribute('aria-pressed',String(c.getAttribute('data-v')===v));});make();}
+$$('[data-v]').forEach(function(c){c.addEventListener('click',function(){view(c.getAttribute('data-v'));});});root.addEventListener('input',make);view(innerWidth<700?'p':'d');
+})();
+</script>
+</body>
+</html>

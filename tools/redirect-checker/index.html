@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redirect Checker</title>
+<meta name="description" content="Follow a URL through every redirect to the final page. See 301s, 302s, chains and loops, and get a rule that fixes a chain. Free, with no sign-up.">
+<link rel="canonical" href="https://neova.app/tools/redirect-checker">
+<style>
+:root{color-scheme:light;--card:#FFFFFF;--ink:#0F0D1F;--line:#E2E0EC;--link:#4B3BD6;--muted:#45405C;--paper:#F7F7FA;--text:#141127;background:rgb(247, 247, 250);color:rgb(20, 17, 39)}*{box-sizing:border-box}body{margin:0;font:17px/1.55 'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;background:none;color:inherit}main{max-width:1180px;margin:0 auto;padding:32px 20px 56px}h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:0 0 10px}.lede{font-size:19px;margin:0 0 28px;max-width:70ch}a{color:var(--link,#4b3fd1)}button,input,select,textarea{font:inherit}.site{margin-top:36px;font-size:15px}
+.tkroot,.tkroot *{animation:none!important}/* a tool stays still while you use it */
+.tk{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}.tk [hidden]{display:none!important}
+.tk>div,.tkfull{padding:22px 24px;border-radius:20px;border:1px solid var(--line);background:var(--card);min-width:0}
+.tk .tko{--h2:#fff;position:sticky;top:84px;background:#1E1358;border-color:#1E1358;color:#fff}
+.tk h2,.tkfull h2{margin:0 0 16px!important;font-size:22px;line-height:1.25}.tk .tko h2{color:#fff}
+.tkf{display:block;margin:0 0 16px}.tkf>span,.tkl{display:block;margin:0 0 6px;font-size:15px;font-weight:600;color:var(--text)}.tkf small,.tkh{display:block;margin:6px 0 0;font-size:14px;line-height:1.45;color:var(--muted)}
+.tki{font:inherit;font-size:16px;width:100%;box-sizing:border-box;padding:11px 13px;border-radius:12px;border:1.5px solid #8A7FC4;background:var(--paper);color:var(--text)}
+.tki:focus-visible,.tkb:focus-visible,.tkc input:focus-visible{outline:3px solid #7B4FE0;outline-offset:2px}textarea.tki{min-height:92px;font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical}
+.tk2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.tk2 .w{grid-column:1/-1}
+.tkb{font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:9px 18px;border-radius:12px;border:1.5px solid #5B45E0;background:#5B45E0;color:#fff;cursor:pointer}.tkb:hover{background:#4A35C8}
+.tkb.s{background:transparent;color:#5B45E0}.tkb.s:hover{background:rgba(91,69,224,.1)}:root[data-theme=dark] .tkb.s{color:#C9BEFF;border-color:#A797FF}
+.tko .tkb{background:#FF7A45;border-color:#FF7A45;color:#1E1358}.tko .tkb:hover{background:#FF9468}.tko .tkb.s{background:transparent;border-color:#A797FF;color:#fff}.tko .tkb.s:hover{background:rgba(255,255,255,.12)}
+.tka{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.tkp{margin:0;padding:16px;border-radius:14px;background:#130B3D;color:#E9E4FF;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:560px;overflow:auto}
+.tkn{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}.tkn li{margin:0;padding:10px 13px;border-radius:12px;font-size:15px;line-height:1.45;background:rgba(255,255,255,.1);color:#fff;border-left:4px solid #FFB894}.tkn li.ok{border-color:#5BE3A0}
+.tks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.tks button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid #8A7FC4;background:transparent;color:var(--text);cursor:pointer}
+.tks button[aria-pressed=true]{background:#5B45E0;border-color:#5B45E0;color:#fff}.tko .tks button{color:#fff;border-color:#A797FF}.tko .tks button[aria-pressed=true]{background:#fff;border-color:#fff;color:#1E1358}
+.tkg{border:0;margin:0 0 16px;padding:0}.tkg legend{padding:0;margin:0 0 4px;font-size:16px;font-weight:600;color:var(--text)}.tkcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.tkc{display:flex;align-items:center;gap:10px;min-height:40px;font-size:15px;color:var(--text);cursor:pointer}.tkc input{width:20px;height:20px;margin:0;flex:none;accent-color:#5B45E0}.tkc i{font-style:normal;color:var(--muted)}
+.tkcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0}.tkcard{display:block;padding:20px 22px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--text);text-decoration:none}.tkcard:hover{border-color:#7B4FE0}
+.tkcard svg{display:block;width:34px;height:34px;padding:8px;box-sizing:content-box;border-radius:14px;background:#EDE8FF;color:#4A35C8;margin:0 0 14px}.tkcard b{display:block;font-size:19px;line-height:1.3;margin:0 0 6px}.tkcard span{display:block;font-size:16px;line-height:1.5;color:var(--muted)}
+.prose ol li{margin:0 0 12px}
+@media (max-width:1000px){.tk{grid-template-columns:minmax(0,1fr)}.tk .tko{position:static}.tkcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.tk>div,.tkfull{padding:18px 16px}.tk2,.tkcs,.tkcards{grid-template-columns:minmax(0,1fr)}}
+/* the site look keeps every <small> on one line; help and result lines in the tools have to wrap */
+.tkroot small{white-space:normal!important}
+.tkm{margin:14px 0 0!important;font-size:16px;line-height:1.5;color:var(--text)}.tkm:empty{display:none}.tkgo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:end}.tkgo .tkb{margin:0 0 16px}
+.tkpaste{margin:4px 0 0}.tkpaste summary{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;color:#5B45E0;cursor:pointer}:root[data-theme=dark] .tkpaste summary{color:#C9BEFF}.tkpaste summary:focus-visible{outline:3px solid #7B4FE0;outline-offset:2px;border-radius:6px}
+.tkout{margin-top:22px}.tkout h2{margin-top:0!important}.tklist{list-style:none;margin:0;padding:0;display:grid;gap:10px}.tklist>li{margin:0;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--paper);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.tklist b{font-size:16px}.tklist small{display:block;font-size:15px;color:var(--muted)}.tktag{display:inline-block;margin:0 10px 0 0;padding:2px 10px;border-radius:999px;font-style:normal;font-size:14px;font-weight:700;background:#DDF5E8;color:#0B5B37}.tktag.mid{background:#FFE9D6;color:#7A3300}.tktag.no{background:#FBDDDA;color:#8C1D18}.tktag.q{background:#EDE8FF;color:#4A35C8}
+.tkfix{margin:18px 0 0}.tkfix p{margin:0 0 10px!important;font-size:16px}
+.tkr{display:flex;flex-wrap:wrap;gap:0 20px}.tkr .tkc{min-height:44px}.tkc input[type=radio]{border-radius:50%}
+@media (max-width:620px){.tkgo{grid-template-columns:minmax(0,1fr)}.tkgo .tkb{justify-self:start}}
+
+</style>
+</head>
+<body>
+<main>
+<h1>Redirect Checker</h1><p class="lede">Enter a URL to see every hop to the final page, with status codes.</p>
+<section class="band wrap" data-nohl><div class="tkroot" data-clarity-mask="true"><div class="tkfull"><form class="tkgo"><label class="tkf"><span>URL to check</span><input class="tki" id="ur" inputmode="url" spellcheck="false" autocapitalize="off" autocomplete="url" placeholder="example.com/old-page"></label><button class="tkb">Follow the Redirects</button></form><details class="tkpaste"><summary>Or paste curl output</summary><label class="tkf"><span>Run curl -sIL --compressed with your URL and paste the output</span><textarea class="tki" id="tx" spellcheck="false" placeholder="HTTP/2 301&#10;location: https://example.com/new-page"></textarea></label><button type="button" class="tkb s" id="ck">Check Pasted Output</button></details><p class="tkm" role="status"></p></div><div class="tkfull tkout" id="res" hidden><h2 id="steps">Redirect Path</h2><ol class="tklist" id="hops"></ol><div class="tkfix" id="fix" hidden><p></p><pre class="tkp" tabindex="0" role="region" aria-label="Redirect rule"></pre><div class="tka"><button type="button" class="tkb" data-copy>Copy the Rule</button></div></div></div></div>
+<p class="tkh" style="margin-top:14px">If you leave out https://, we start with http://, so you can see whether your site redirects to HTTPS.</p></section>
+<p class="site">Online version: <a href="https://neova.app/tools/redirect-checker">neova.app/tools/redirect-checker</a></p>
+</main>
+<script>
+(function(){var root=document.querySelector('.tkroot');function $(s,e){return (e||root).querySelector(s);}function $$(s,e){return Array.prototype.slice.call((e||root).querySelectorAll(s));}
+function mk(t,x,c){var e=document.createElement(t);if(x!==null&&x!==undefined){e.textContent=x;}if(c){e.className=c;}return e;}
+function lines(s){return s.split(/\r?\n/).map(function(x){return x.trim();}).filter(Boolean);}
+function web(s){if(!/^https?:\/\/\S+$/i.test(s)){return false;}try{var u=new URL(s);return /^https?:$/.test(u.protocol)&&u.hostname.indexOf('.')>0;}catch(e){return false;}}
+function xml(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function notes(L,ok){var u=$('.tkn');u.textContent='';L.forEach(function(x){u.appendChild(mk('li',x));});if(!L.length&&ok){u.appendChild(mk('li',ok,'ok'));}}
+$$('[data-copy]').forEach(function(b){var was=b.textContent;b.addEventListener('click',function(){var p=$('.tkp'),done=function(t){b.textContent=t;setTimeout(function(){b.textContent=was;},1800);};
+function pick(){var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r);done('Selected, now copy');}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(p.textContent).then(function(){done('Copied');},pick);}else{pick();}});});
+function save(name,type,text){var a=document.createElement('a'),u=URL.createObjectURL(new Blob([text],{type:type}));a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},1000);}
+function full(v){v=v.trim();if(!v||/\s/.test(v)){return '';}if(!/^https?:\/\//i.test(v)){if(/^[a-z][a-z0-9+.-]*:(?!\d)/i.test(v)||v.charAt(0)==='/'){return '';}v='https://'+v;}try{var u=new URL(v);return u.hostname.indexOf('.')>0?u.href:'';}catch(e){return '';}}
+function first(v){var u=full(v);return u&&!/^https?:/i.test(v.trim())?u.replace(/^https:/,'http:'):u;}
+function words(L){return L.length<2?L.join(''):L.slice(0,-1).join(', ')+' and '+L[L.length-1];}
+function pick(n){var c=$('[name="'+n+'"]:checked');return c?c.value:'';}
+/* one page redirect for .htaccess: old address, new address, code -> {o:lines} or {bad:why} */
+function hop(from,to,code){var q='',p=from,t=to,i,d,ex,same,A='',Z=(to.match(/^https?:\/\/([^\/:?#]+)/i)||['',''])[1].toLowerCase().replace(/^www\./,'');if(/^https?:\/\//i.test(p)){try{d=new URL(p);A=d.hostname.replace(/^www\./,'');p=d.pathname+d.search;}catch(e){return {bad:'isn\u2019t a complete URL'};}}p=p.split('#')[0];
+if(p.charAt(0)!=='/'){return {bad:'needs to start with a slash, like /old-page'};}if(!/^(https?:\/\/[^\/\s]+\.[^\/\s]+|\/)/i.test(t)){return {bad:'needs a new URL that starts with https:// or a slash'};}
+i=p.indexOf('?');if(i>-1){q=p.slice(i+1);p=p.slice(0,i);}try{p=decodeURIComponent(p);}catch(e){}if(/["\r\n]/.test(p+q+t)){return {bad:'has a quote mark in it, so write that rule by hand'};}
+var tp=t.replace(/^https?:\/\/[^\/]+/i,'').split('#')[0],tq=tp.indexOf('?')>-1?tp.slice(tp.indexOf('?')+1):'';tp=tp.split('?')[0]||'/';try{tp=decodeURIComponent(tp);}catch(e){}var move=A&&Z&&A!==Z;if(tp===p&&tq===q&&!move){return {bad:'has the same page on both sides, so it can loop. For a move to another domain, write the old domain too'};}
+var bare=function(x){return x.replace(/\/+$/,'');},rx=function(x){return x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');};same=!move&&bare(tp)===bare(p);ex=same||/\.[a-z0-9]{1,5}$/i.test(p);
+var pat='^'+(p==='/'?'':ex?rx(p.slice(1)):rx(bare(p).slice(1))+'/?')+'$',o=[];if(move){o.push('RewriteCond %{HTTP_HOST} ^(www\\.)?'+rx(A)+'$ [NC]');}if(q){o.push('RewriteCond %{QUERY_STRING} "^'+rx(q)+'$"');}else if(tq&&same){o.push('RewriteCond %{QUERY_STRING} ^$');}
+o.push('RewriteRule '+(/\s/.test(pat)?'"'+pat+'"':pat)+' '+t.replace(/\s/g,'%20').replace(/[\\$%]/g,'\\$&')+' [R='+code+',L,NE'+(q?',QSD':'')+']');return {o:o};}
+/* our own server asks the site, one step at a time */
+function trace(u,ok,bad){var h=new URL(u).hostname;fetch('/api/trace',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({url:u})}).then(function(r){return r.json();}).then(function(j){if(j.error==='busy'){bad('That\u2019s a lot of checks in one minute. Wait a moment, or paste the curl output below.');}else if(j.error==='own'){bad('This tool can\u2019t check neova.app, because it runs there. Try another site.');}else if(j.error||!j.hops||!j.hops.length){bad('We couldn\u2019t check '+h+'. Check the URL, then try again.');}else if(j.hops.length===1&&j.end==='reach'){bad('We couldn\u2019t reach '+h+'. Check the URL, or paste the curl output below.');}else{ok(j);}}).catch(function(){bad('The check didn\u2019t work this time. Try again, or paste the curl output below.');});}
+/* curl -sIL output -> the same shape as trace() */
+function curl(t,start){var H=[],c=null,at=start||'';t.split(/\r?\n/).forEach(function(l){var m=l.match(/^\s*HTTP\/[\d.]+\s+(\d{3})/i),i;if(m){if(m[1].charAt(0)==='1'||/connection established/i.test(l)){c=null;return;}if(c&&c.to){at=c.to;}c={url:at,status:+m[1],headers:[]};H.push(c);return;}i=l.indexOf(':');if(!c||i<1||/^\s/.test(l)){return;}var k=l.slice(0,i).trim().toLowerCase(),v=l.slice(i+1).trim();c.headers.push([k,k==='set-cookie'?v.split('=')[0]:v]);if(k==='location'&&c.status>299&&c.status<400){try{c.to=at?new URL(v,at).href:v;}catch(e){c.to=v;}}});
+var s={},end='';H.forEach(function(h){if(h.url&&s[h.url]){end='loop';}s[h.url]=1;});if(!end&&H.length&&s[H[H.length-1].to]){end='loop';}return {hops:H,end:end};}
+/* the tags apps read for a link preview */
+function social(o){var L=[],a=function(k,n,v){if(v){L.push('<meta '+k+'="'+n+'" content="'+xml(v)+'">');}};a('property','og:type',o.type||'website');a('property','og:title',o.title);a('property','og:description',o.desc);a('property','og:url',o.url);a('property','og:site_name',o.site);a('property','og:image',o.image);if(o.image){a('property','og:image:alt',o.alt);}a('name','twitter:card',o.image?'summary_large_image':'summary');return L;}
+var msg=$('.tkm'),res=$('#res'),busy=0,K={301:'Permanent',308:'Permanent',302:'Temporary',303:'Temporary',307:'Temporary'};
+function fail(t,open){msg.textContent=t;res.hidden=true;if(open){$('.tkpaste').open=true;}}
+function strip(u){return u.replace(/^https?:\/\/(www\.)?/i,'');}
+function show(d,from){var H=d.hops,L=$('#hops'),last=H[H.length-1],n=H.filter(function(h){return h.to;}).length,t,temp=H.some(function(h){return h.to&&K[h.status]==='Temporary';}),fix=$('#fix'),r;L.textContent='';
+H.forEach(function(h){var li=mk('li'),s=h.status,c;c=!s?' no':h.to?(K[s]==='Temporary'?' mid':' q'):s<300?'':' no';li.appendChild(mk('span',s?String(s):'No answer','tktag'+c));li.appendChild(mk('b',h.url||'The URL you checked'));
+li.appendChild(mk('small',h.to?(K[s]||'')+' redirect to '+h.to:!s?'The server didn\u2019t answer.':s<300?'The page opens here.':s<400?'A redirect with no Location URL.':s===404||s===410?'This page doesn\u2019t exist.':s===401||s===403||s===429?'The server refused our request. A browser may still get in.':s>=500?'The server has a problem.':'The page doesn\u2019t open.'));L.appendChild(li);});
+var R=n+' redirect'+(n===1?'':'s'),opens=last.status>=200&&last.status<300;
+if(d.end==='loop'){t='This is a redirect loop, so the page never loads for us. If it opens in your browser, the site may need a cookie first.';}
+else if(d.end==='many'){t='We stopped after '+R+'. Google\u2019s crawlers follow up to 10 by default.';}
+else if(d.end==='stop'){t=R+', then we stopped. The next URL isn\u2019t one this tool can open.';}
+else if(!opens){t=n?R+', and the last URL doesn\u2019t open for us.':'No redirect, but the page doesn\u2019t open for us.';}
+else if(!n){t='No redirects from the server. The page opens right away.';}
+else if(n===1){t='One redirect, then the page opens.'+(temp?' It\u2019s a temporary one. If the move is for good, use a 301.':' That\u2019s fine for old links, but point your internal links to the new URL.');}
+else{t=R+' before the page opens. One is enough, so redirect the first URL straight to the final one.'+(temp?' At least one of them is temporary, so check first that the move is for good.':'');}
+msg.textContent=t+(from||'');fix.hidden=true;$('.tkp').textContent='';
+if(n>1&&!d.end&&opens&&H[0].url&&last.url&&!(temp&&strip(H[0].url)!==strip(last.url))){var P=$('p',fix),same=strip(H[0].url)===strip(last.url);r=same?{}:hop(H[0].url,last.url,301);fix.hidden=!same&&!r.o;$('.tkp').hidden=$('.tka',fix).hidden=same;
+if(same){P.textContent='Only the protocol or www changes. One sitewide rule can do that in a single hop, and our .htaccess redirect generator writes it for you.';}
+else if(r.o){P.textContent='On an Apache or LiteSpeed server, this rule does it in one hop. Put it above the other redirects in the .htaccess file of '+new URL(H[0].url).hostname+'.';$('.tkp').textContent='RewriteEngine On\n'+r.o.join('\n');}}
+res.hidden=false;}
+$('.tkgo').addEventListener('submit',function(e){e.preventDefault();var i=$('#ur'),u=first(i.value),me=++busy;if(!u){fail('Type a complete URL, like example.com/old-page.');i.focus();return;}
+msg.textContent='Following '+u+'\u2026';res.hidden=true;trace(u,function(d){if(me===busy){show(d);}},function(t){if(me===busy){fail(t,true);}});});
+$('#ck').addEventListener('click',function(){busy++;var t=$('#tx').value,d=curl(t,first($('#ur').value));if(!t.trim()){fail('Paste your curl output first.',true);$('#tx').focus();return;}if(!d.hops.length){fail('We didn\u2019t find a status line in that text. Copy the lines that start with HTTP/ too.',true);return;}show(d,' This comes from the text you pasted, which stayed in your browser.');});
+})();
+</script>
+</body>
+</html>

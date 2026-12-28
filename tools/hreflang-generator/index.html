@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hreflang Generator</title>
+<meta name="description" content="Generate hreflang for HTML, an XML sitemap or HTTP headers. Invalid codes like en-UK are flagged as you type.">
+<link rel="canonical" href="https://neova.app/tools/hreflang-generator">
+<style>
+:root{color-scheme:light;--card:#FFFFFF;--ink:#0F0D1F;--line:#E2E0EC;--link:#4B3BD6;--muted:#45405C;--paper:#F7F7FA;--text:#141127;background:rgb(247, 247, 250);color:rgb(20, 17, 39)}*{box-sizing:border-box}body{margin:0;font:17px/1.55 'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;background:none;color:inherit}main{max-width:1180px;margin:0 auto;padding:32px 20px 56px}h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:0 0 10px}.lede{font-size:19px;margin:0 0 28px;max-width:70ch}a{color:var(--link,#4b3fd1)}button,input,select,textarea{font:inherit}.site{margin-top:36px;font-size:15px}
+.tkroot,.tkroot *{animation:none!important}/* a tool stays still while you use it */
+.tk{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}.tk [hidden]{display:none!important}
+.tk>div,.tkfull{padding:22px 24px;border-radius:20px;border:1px solid var(--line);background:var(--card);min-width:0}
+.tk .tko{--h2:#fff;position:sticky;top:84px;background:#1E1358;border-color:#1E1358;color:#fff}
+.tk h2,.tkfull h2{margin:0 0 16px!important;font-size:22px;line-height:1.25}.tk .tko h2{color:#fff}
+.tkf{display:block;margin:0 0 16px}.tkf>span,.tkl{display:block;margin:0 0 6px;font-size:15px;font-weight:600;color:var(--text)}.tkf small,.tkh{display:block;margin:6px 0 0;font-size:14px;line-height:1.45;color:var(--muted)}
+.tki{font:inherit;font-size:16px;width:100%;box-sizing:border-box;padding:11px 13px;border-radius:12px;border:1.5px solid #8A7FC4;background:var(--paper);color:var(--text)}
+.tki:focus-visible,.tkb:focus-visible,.tkc input:focus-visible{outline:3px solid #7B4FE0;outline-offset:2px}textarea.tki{min-height:92px;font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical}
+.tk2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.tk2 .w{grid-column:1/-1}
+.tkb{font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:9px 18px;border-radius:12px;border:1.5px solid #5B45E0;background:#5B45E0;color:#fff;cursor:pointer}.tkb:hover{background:#4A35C8}
+.tkb.s{background:transparent;color:#5B45E0}.tkb.s:hover{background:rgba(91,69,224,.1)}:root[data-theme=dark] .tkb.s{color:#C9BEFF;border-color:#A797FF}
+.tko .tkb{background:#FF7A45;border-color:#FF7A45;color:#1E1358}.tko .tkb:hover{background:#FF9468}.tko .tkb.s{background:transparent;border-color:#A797FF;color:#fff}.tko .tkb.s:hover{background:rgba(255,255,255,.12)}
+.tka{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.tkp{margin:0;padding:16px;border-radius:14px;background:#130B3D;color:#E9E4FF;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:560px;overflow:auto}
+.tkn{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}.tkn li{margin:0;padding:10px 13px;border-radius:12px;font-size:15px;line-height:1.45;background:rgba(255,255,255,.1);color:#fff;border-left:4px solid #FFB894}.tkn li.ok{border-color:#5BE3A0}
+.tks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.tks button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid #8A7FC4;background:transparent;color:var(--text);cursor:pointer}
+.tks button[aria-pressed=true]{background:#5B45E0;border-color:#5B45E0;color:#fff}.tko .tks button{color:#fff;border-color:#A797FF}.tko .tks button[aria-pressed=true]{background:#fff;border-color:#fff;color:#1E1358}
+.tkg{border:0;margin:0 0 16px;padding:0}.tkg legend{padding:0;margin:0 0 4px;font-size:16px;font-weight:600;color:var(--text)}.tkcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.tkc{display:flex;align-items:center;gap:10px;min-height:40px;font-size:15px;color:var(--text);cursor:pointer}.tkc input{width:20px;height:20px;margin:0;flex:none;accent-color:#5B45E0}.tkc i{font-style:normal;color:var(--muted)}
+.tkcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0}.tkcard{display:block;padding:20px 22px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--text);text-decoration:none}.tkcard:hover{border-color:#7B4FE0}
+.tkcard svg{display:block;width:34px;height:34px;padding:8px;box-sizing:content-box;border-radius:14px;background:#EDE8FF;color:#4A35C8;margin:0 0 14px}.tkcard b{display:block;font-size:19px;line-height:1.3;margin:0 0 6px}.tkcard span{display:block;font-size:16px;line-height:1.5;color:var(--muted)}
+.prose ol li{margin:0 0 12px}
+@media (max-width:1000px){.tk{grid-template-columns:minmax(0,1fr)}.tk .tko{position:static}.tkcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.tk>div,.tkfull{padding:18px 16px}.tk2,.tkcs,.tkcards{grid-template-columns:minmax(0,1fr)}}
+/* the site look keeps every <small> on one line; help and result lines in the tools have to wrap */
+.tkroot small{white-space:normal!important}
+.hr{display:grid;grid-template-columns:132px minmax(0,1fr) auto;gap:4px 12px;align-items:end;padding:0 0 14px;margin:0 0 14px;border-bottom:1px solid var(--line)}.hr .tkf{margin:0}.hr .tkh{grid-column:1/-1;margin:2px 0 0;font-size:15px}.hr .tkh.bad{color:#B3261E;font-weight:600}:root[data-theme=dark] .hr .tkh.bad{color:#FF9B8F}
+@media (max-width:620px){.hr{grid-template-columns:minmax(0,1fr) auto}.hr .u{grid-column:1/-1;grid-row:2}}
+
+</style>
+</head>
+<body>
+<main>
+<h1>Hreflang Generator</h1><p class="lede">List each language version of a page. Get tags for the page head, your XML sitemap or an HTTP header, with invalid codes flagged as you type.</p>
+<section class="band wrap" data-nohl><div class="tk tkroot" data-clarity-mask="true"><div><h2 id="versions">List Every Version of the Page</h2><div id="rows"></div><datalist id="codes"></datalist><div class="tka"><button type="button" class="tkb" id="add">Add a Language</button></div></div><div class="tko"><h2 id="tags">Your Hreflang Tags</h2><div class="tks" role="group" aria-label="Where the tags go"><button type="button" data-f="html" aria-pressed="true">Page head</button><button type="button" data-f="map" aria-pressed="false">XML sitemap</button><button type="button" data-f="head" aria-pressed="false">HTTP header</button></div><pre class="tkp" tabindex="0" role="region" aria-label="Your hreflang tags"></pre><div class="tka"><button type="button" class="tkb" data-copy>Copy the Tags</button></div><ul class="tkn" aria-live="polite"></ul></div></div>
+<p class="tkh" style="margin-top:14px">This tool runs in your browser. What you type isn&rsquo;t sent to us.</p></section>
+<p class="site">Online version: <a href="https://neova.app/tools/hreflang-generator">neova.app/tools/hreflang-generator</a></p>
+</main>
+<script>
+(function(){var root=document.querySelector('.tkroot');function $(s,e){return (e||root).querySelector(s);}function $$(s,e){return Array.prototype.slice.call((e||root).querySelectorAll(s));}
+function mk(t,x,c){var e=document.createElement(t);if(x!==null&&x!==undefined){e.textContent=x;}if(c){e.className=c;}return e;}
+function lines(s){return s.split(/\r?\n/).map(function(x){return x.trim();}).filter(Boolean);}
+function web(s){if(!/^https?:\/\/\S+$/i.test(s)){return false;}try{var u=new URL(s);return /^https?:$/.test(u.protocol)&&u.hostname.indexOf('.')>0;}catch(e){return false;}}
+function xml(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function notes(L,ok){var u=$('.tkn');u.textContent='';L.forEach(function(x){u.appendChild(mk('li',x));});if(!L.length&&ok){u.appendChild(mk('li',ok,'ok'));}}
+$$('[data-copy]').forEach(function(b){var was=b.textContent;b.addEventListener('click',function(){var p=$('.tkp'),done=function(t){b.textContent=t;setTimeout(function(){b.textContent=was;},1800);};
+function pick(){var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r);done('Selected, now copy');}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(p.textContent).then(function(){done('Copied');},pick);}else{pick();}});});
+var LG=' aa ab ae af ak am an ar as av ay az ba be bg bi bm bn bo br bs ca ce ch co cr cs cu cv cy da de dv dz ee el en eo es et eu fa ff fi fj fo fr fy ga gd gl gn gu gv ha he hi ho hr ht hu hy hz ia id ie ig ii ik io is it iu ja jv ka kg ki kj kk kl km kn ko kr ks ku kv kw ky la lb lg li ln lo lt lu lv mg mh mi mk ml mn mr ms mt my na nb nd ne ng nl nn no nr nv ny oc oj om or os pa pi pl ps pt qu rm rn ro ru rw sa sc sd se sg si sk sl sm sn so sq sr ss st su sv sw ta te tg th ti tk tl tn to tr ts tt tw ty ug uk ur uz ve vi vo wa wo xh yi yo za zh zu ',
+RG=' AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW ',
+box=$('#rows'),fmt='html',dn=function(t){try{return new Intl.DisplayNames(['en'],{type:t});}catch(e){return null;}},NL=dn('language'),NR=dn('region');
+['x-default','en','en-US','en-GB','en-CA','en-AU','es','es-ES','es-MX','es-AR','fr','fr-FR','fr-CA','fr-BE','de','de-DE','de-AT','de-CH','it','pt','pt-BR','pt-PT','nl','nl-BE','pl','sv','da','nb','fi','tr','ru','uk','ar','he','hi','id','vi','th','ja','ko','zh-Hans','zh-Hant','zh-TW','zh-HK'].forEach(function(c){var o=mk('option');o.value=c;$('#codes').appendChild(o);});
+function read(raw){var c=raw.trim().replace(/_/g,'-'),p=c.split('-'),l=p[0].toLowerCase(),s='',r='';if(!c){return {};}if(c.toLowerCase()==='x-default'){return {code:'x-default',name:'Everyone else'};}
+if(p.length>3||(p.length===3&&p[1].length!==4)){return {bad:'Use a language, or a language and a country, like fr or fr-CA.'};}
+if(LG.indexOf(' '+l+' ')<0||l.length!==2){return {bad:RG.indexOf(' '+l.toUpperCase()+' ')>-1&&p.length===1?'\u201c'+p[0]+'\u201d is a country, not a language. Put the language first, like en-'+l.toUpperCase()+'.':'\u201c'+p[0]+'\u201d isn\u2019t a two-letter language code.'};}
+if(p[1]&&p[1].length===4&&/^[a-z]{4}$/i.test(p[1])){s=p[1][0].toUpperCase()+p[1].slice(1).toLowerCase();r=p[2]||'';}else{r=p[1]||'';}r=r.toUpperCase();
+if(r==='UK'){return {bad:'The code for the United Kingdom is GB, so write '+l+'-GB.'};}if(r==='EU'){return {bad:'Google doesn\u2019t support EU. Use one row per country.'};}if(/^\d+$/.test(r)){return {bad:'Google doesn\u2019t support regions like 419. Use one row per country, or the language alone.'};}
+if((r||p.length>1&&!s)&&RG.indexOf(' '+r+' ')<0){return {bad:r?'\u201c'+r+'\u201d isn\u2019t a two-letter country code.':'Add the country after the dash, like '+l+'-CA, or remove the dash.'};}
+var k=[l,s,r].filter(Boolean).join('-'),n=NL?NL.of(s?l+'-'+s:l):l;if(s&&'Hans Hant Latn Cyrl Arab Deva Beng Grek Hebr Jpan Kore Thai Mong Guru'.split(' ').indexOf(s)<0){return {bad:'\u201c'+s+'\u201d isn\u2019t a script code we know. Most sites only need Hans or Hant, for Chinese.'};}
+return {code:k,name:n+(r?' in '+(NR?NR.of(r):r):'')};}
+function add(c,u,focus){var r=mk('div',null,'hr'),a=mk('label',null,'tkf'),b=mk('label',null,'tkf u'),i=mk('input',null,'tki c'),j=mk('input',null,'tki a'),x=mk('button','Remove','tkb s'),h=mk('p','','tkh');a.appendChild(mk('span','Language'));i.setAttribute('list','codes');i.placeholder='fr-CA';i.value=c;i.autocapitalize='off';i.spellcheck=false;a.appendChild(i);b.appendChild(mk('span','Page URL'));j.inputMode='url';j.placeholder='https://example.com/fr/';j.value=u;b.appendChild(j);x.type='button';x.addEventListener('click',function(){var n=r.nextElementSibling||r.previousElementSibling;r.remove();if(!box.children.length){add('','',true);}else if(n){$('input',n).focus();}make();});h.setAttribute('aria-live','polite');[a,b,x,h].forEach(function(e){r.appendChild(e);});box.appendChild(r);if(focus){i.focus();}}
+function make(){var N=[],V=[],seen={};$$('.hr').forEach(function(r){var i=$('.c',r),j=$('.a',r),q=read(i.value),u=j.value.trim(),h=$('.tkh',r),bad=q.bad||'';if(!bad&&u&&!web(u)){bad='The URL needs to be complete, starting with https://.';}if(!bad&&q.code&&seen[q.code.toLowerCase()]){bad=q.code+' is already in the list. Each code can point to one page only.';}
+x=$('button',r);x.setAttribute('aria-label','Remove '+(q.code||'this row'));i.setAttribute('aria-invalid',String(!!q.bad));h.textContent=bad||(q.code&&!u?q.name+'. Add the page URL.':!q.code&&u?'Add the language.':q.name||'');h.classList.toggle('bad',!!bad);if(q.code){seen[q.code.toLowerCase()]=1;}if(!bad&&q.code&&u){V.push([q.code,u]);}else if(bad){N.push('A row with a problem is left out until it\u2019s fixed.');}});
+var x,o='';if(fmt==='html'){o=V.map(function(v){return '<link rel="alternate" hreflang="'+v[0]+'" href="'+xml(v[1])+'">';}).join('\n');}
+else if(fmt==='head'){o=V.length?'Link: '+V.map(function(v){return '<'+v[1].replace(/>/g,'%3E')+'>; rel="alternate"; hreflang="'+v[0]+'"';}).join(', '):'';}
+else if(V.length){var done={};o='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n  xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+V.filter(function(v){if(done[v[1]]){return false;}done[v[1]]=1;return true;}).map(function(v){return '  <url>\n    <loc>'+xml(v[1])+'</loc>\n'+V.map(function(w){return '    <xhtml:link rel="alternate" hreflang="'+w[0]+'" href="'+xml(w[1])+'"/>';}).join('\n')+'\n  </url>';}).join('\n')+'\n</urlset>';}
+$('.tkp').textContent=o||'Add a language and a page URL, and the tags show up here.';N=N.slice(0,1);if(V.length===1){N.push('One version alone does nothing. Add the other languages.');}if(V.length>1&&!seen['x-default']){N.push('Consider an x-default row, for people whose language isn\u2019t in your list.');}
+notes(N,V.length?(fmt==='html'?'Put this same block in the head of every page in the list.':fmt==='map'?'Merge these entries into your sitemap. You don\u2019t need tags on the pages as well.':'Send this same header with every file in the list. It suits PDFs, which have no page head.'):'');}
+$$('[data-f]').forEach(function(b){b.addEventListener('click',function(){fmt=b.getAttribute('data-f');$$('[data-f]').forEach(function(c){c.setAttribute('aria-pressed',String(c===b));});make();});});
+$('#add').addEventListener('click',function(){add('','',true);make();});root.addEventListener('input',make);root.addEventListener('change',make);add('en','https://example.com/');add('fr','https://example.com/fr/');add('x-default','https://example.com/');make();
+})();
+</script>
+</body>
+</html>
