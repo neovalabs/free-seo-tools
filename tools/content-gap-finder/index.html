@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content Gap Finder</title>
+<meta name="description" content="Compare a list of topics or search queries with your page, and see which ones are missing. Free, with no sign-up.">
+<link rel="canonical" href="https://neova.app/tools/content-gap-finder">
+<style>
+:root{color-scheme:light;--card:#FFFFFF;--ink:#0F0D1F;--line:#E2E0EC;--link:#4B3BD6;--muted:#45405C;--paper:#F7F7FA;--text:#141127;background:rgb(247, 247, 250);color:rgb(20, 17, 39)}*{box-sizing:border-box}body{margin:0;font:17px/1.55 'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;background:none;color:inherit}main{max-width:1180px;margin:0 auto;padding:32px 20px 56px}h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:0 0 10px}.lede{font-size:19px;margin:0 0 28px;max-width:70ch}a{color:var(--link,#4b3fd1)}button,input,select,textarea{font:inherit}.site{margin-top:36px;font-size:15px}
+.tkroot,.tkroot *{animation:none!important}/* a tool stays still while you use it */
+.tk{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}.tk [hidden]{display:none!important}
+.tk>div,.tkfull{padding:22px 24px;border-radius:20px;border:1px solid var(--line);background:var(--card);min-width:0}
+.tk .tko{--h2:#fff;position:sticky;top:84px;background:#1E1358;border-color:#1E1358;color:#fff}
+.tk h2,.tkfull h2{margin:0 0 16px!important;font-size:22px;line-height:1.25}.tk .tko h2{color:#fff}
+.tkf{display:block;margin:0 0 16px}.tkf>span,.tkl{display:block;margin:0 0 6px;font-size:15px;font-weight:600;color:var(--text)}.tkf small,.tkh{display:block;margin:6px 0 0;font-size:14px;line-height:1.45;color:var(--muted)}
+.tki{font:inherit;font-size:16px;width:100%;box-sizing:border-box;padding:11px 13px;border-radius:12px;border:1.5px solid #8A7FC4;background:var(--paper);color:var(--text)}
+.tki:focus-visible,.tkb:focus-visible,.tkc input:focus-visible{outline:3px solid #7B4FE0;outline-offset:2px}textarea.tki{min-height:92px;font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical}
+.tk2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.tk2 .w{grid-column:1/-1}
+.tkb{font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:9px 18px;border-radius:12px;border:1.5px solid #5B45E0;background:#5B45E0;color:#fff;cursor:pointer}.tkb:hover{background:#4A35C8}
+.tkb.s{background:transparent;color:#5B45E0}.tkb.s:hover{background:rgba(91,69,224,.1)}:root[data-theme=dark] .tkb.s{color:#C9BEFF;border-color:#A797FF}
+.tko .tkb{background:#FF7A45;border-color:#FF7A45;color:#1E1358}.tko .tkb:hover{background:#FF9468}.tko .tkb.s{background:transparent;border-color:#A797FF;color:#fff}.tko .tkb.s:hover{background:rgba(255,255,255,.12)}
+.tka{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.tkp{margin:0;padding:16px;border-radius:14px;background:#130B3D;color:#E9E4FF;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:560px;overflow:auto}
+.tkn{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}.tkn li{margin:0;padding:10px 13px;border-radius:12px;font-size:15px;line-height:1.45;background:rgba(255,255,255,.1);color:#fff;border-left:4px solid #FFB894}.tkn li.ok{border-color:#5BE3A0}
+.tks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.tks button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid #8A7FC4;background:transparent;color:var(--text);cursor:pointer}
+.tks button[aria-pressed=true]{background:#5B45E0;border-color:#5B45E0;color:#fff}.tko .tks button{color:#fff;border-color:#A797FF}.tko .tks button[aria-pressed=true]{background:#fff;border-color:#fff;color:#1E1358}
+.tkg{border:0;margin:0 0 16px;padding:0}.tkg legend{padding:0;margin:0 0 4px;font-size:16px;font-weight:600;color:var(--text)}.tkcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.tkc{display:flex;align-items:center;gap:10px;min-height:40px;font-size:15px;color:var(--text);cursor:pointer}.tkc input{width:20px;height:20px;margin:0;flex:none;accent-color:#5B45E0}.tkc i{font-style:normal;color:var(--muted)}
+.tkcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0}.tkcard{display:block;padding:20px 22px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--text);text-decoration:none}.tkcard:hover{border-color:#7B4FE0}
+.tkcard svg{display:block;width:34px;height:34px;padding:8px;box-sizing:content-box;border-radius:14px;background:#EDE8FF;color:#4A35C8;margin:0 0 14px}.tkcard b{display:block;font-size:19px;line-height:1.3;margin:0 0 6px}.tkcard span{display:block;font-size:16px;line-height:1.5;color:var(--muted)}
+.prose ol li{margin:0 0 12px}
+@media (max-width:1000px){.tk{grid-template-columns:minmax(0,1fr)}.tk .tko{position:static}.tkcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.tk>div,.tkfull{padding:18px 16px}.tk2,.tkcs,.tkcards{grid-template-columns:minmax(0,1fr)}}
+/* the site look keeps every <small> on one line; help and result lines in the tools have to wrap */
+.tkroot small{white-space:normal!important}
+.tkm{margin:14px 0 0!important;font-size:16px;line-height:1.5;color:var(--text)}.tkm:empty{display:none}.tkgo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:end}.tkgo .tkb{margin:0 0 16px}
+.tkpaste{margin:4px 0 0}.tkpaste summary{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;color:#5B45E0;cursor:pointer}:root[data-theme=dark] .tkpaste summary{color:#C9BEFF}.tkpaste summary:focus-visible{outline:3px solid #7B4FE0;outline-offset:2px;border-radius:6px}
+.tkout{margin-top:22px}.tkout h2{margin-top:0!important}.tklist{list-style:none;margin:0;padding:0;display:grid;gap:10px}.tklist>li{margin:0;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--paper);font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.tklist b{font-size:16px}.tklist small{display:block;font-size:15px;color:var(--muted)}.tktag{display:inline-block;margin:0 10px 0 0;padding:2px 10px;border-radius:999px;font-style:normal;font-size:14px;font-weight:700;background:#DDF5E8;color:#0B5B37}.tktag.mid{background:#FFE9D6;color:#7A3300}.tktag.no{background:#FBDDDA;color:#8C1D18}.tktag.q{background:#EDE8FF;color:#4A35C8}
+.tkfix{margin:18px 0 0}.tkfix p{margin:0 0 10px!important;font-size:16px}
+.tkr{display:flex;flex-wrap:wrap;gap:0 20px}.tkr .tkc{min-height:44px}.tkc input[type=radio]{border-radius:50%}
+@media (max-width:620px){.tkgo{grid-template-columns:minmax(0,1fr)}.tkgo .tkb{justify-self:start}}
+.tkb:disabled{opacity:.55;cursor:default}.tkst{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0 0 14px}.tkst:empty{display:none}.tkst div{padding:12px 14px;border-radius:14px;background:#130B3D;min-width:0}.tkst b{display:block;font-size:26px;line-height:1.2;color:#fff;overflow-wrap:anywhere}.tkst span{display:block;font-size:14px;line-height:1.4;color:#E9E4FF}
+.tkrow{border:1px solid var(--line);border-radius:14px;margin:0 0 14px;padding:12px 14px 2px;min-width:0}.tkrow legend{padding:0 6px;font-size:15px;font-weight:600;color:var(--text)}.tkrow .tkb{margin:0 0 12px}.tkarea{font:inherit!important;font-size:16px!important}
+.tko h3{margin:18px 0 8px!important;font-size:17px;color:#fff}.tktab{width:100%;border-collapse:collapse;font-size:15px;color:#fff}.tktab th,.tktab td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(255,255,255,.16);overflow-wrap:anywhere;background:none;color:#fff}.tktab th{font-weight:600;color:#E9E4FF}.tktab td+td{white-space:nowrap}.tktab.wrap td+td{white-space:normal}
+.tkmark{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:16px;border-radius:14px;background:#130B3D;color:#E9E4FF;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:380px;overflow:auto}.tkmark:empty{display:none}.tkmark mark{background:#FFB894;color:#1E1358;border-radius:4px}.tkn:empty{display:none}.tklong{margin:0;padding:0 0 0 20px;color:#fff;font-size:15px;line-height:1.5}.tklong li{margin:0 0 8px}.tksum{margin:0 0 6px!important;font-size:17px;line-height:1.5;color:#fff}
+/* the site gives every table a white card; ours sit on the dark panel */
+.tkroot .tko table.tktab{display:table;width:100%;margin:0 0 14px;background:#130B3D!important;border:0!important;border-radius:14px;box-shadow:none!important;overflow:hidden}.tkroot .tko table.tktab th,.tkroot .tko table.tktab td{background:none!important;color:#fff!important;font:15px/1.45 inherit;font-family:inherit!important;font-size:15px!important;letter-spacing:0!important;text-transform:none!important;border-color:rgba(255,255,255,.16)!important}.tkroot .tko table.tktab th{color:#E9E4FF!important;font-weight:600!important}.tkroot .tko table.tktab tbody tr:last-child td{border-bottom:0!important}.tkroot h3{margin:14px 0 8px}
+.tkroot .tko .tkn+table.tktab{margin-top:14px}
+/* a long expression in the text wraps on a narrow phone instead of widening the page (Dec 29) */
+main p code,main li code,main td code{white-space:normal!important;overflow-wrap:anywhere!important}
+
+</style>
+</head>
+<body>
+<main>
+<h1>Content Gap Finder</h1><p class="lede">Paste a list of topics or queries and the text of a page to see which ones the page doesn&rsquo;t cover.</p>
+<section class="band wrap" data-nohl><div class="tk tkroot" data-clarity-mask="true"><div><h2 id="enter">Your List and Your Page</h2><label class="tkf"><span>Topic, optional</span><input class="tki" id="tp" placeholder="running shoes"><small id="tph">&nbsp;</small></label><button type="button" class="tkb s" id="seed" style="margin:0 0 16px">Add Sample Queries</button><label class="tkf w"><span>Topics or queries, one per line</span><textarea class="tki tkarea" id="ls" style="min-height:130px" placeholder="how to choose running shoes&#10;running shoes for flat feet"></textarea></label><label class="tkf w"><span>Text of the page</span><textarea class="tki tkarea" id="tx" style="min-height:200px" placeholder="Paste your page here"></textarea><small id="txh">Pasted HTML works too. We leave out the tags.</small></label></div><div class="tko"><h2 id="result">What&rsquo;s Missing</h2><div class="tkst" role="status"></div><ul class="tkn" aria-live="polite"></ul><table class="tktab" id="t1" aria-label="Topics and whether the page covers them" hidden></table></div></div><p class="tkh" style="margin-top:14px">This tool runs in your browser. What you type isn&rsquo;t sent to us.</p></section>
+<p class="site">Online version: <a href="https://neova.app/tools/content-gap-finder">neova.app/tools/content-gap-finder</a></p>
+</main>
+<script>
+(function(){var root=document.querySelector('.tkroot');function $(s,e){return (e||root).querySelector(s);}function $$(s,e){return Array.prototype.slice.call((e||root).querySelectorAll(s));}
+function mk(t,x,c){var e=document.createElement(t);if(x!==null&&x!==undefined){e.textContent=x;}if(c){e.className=c;}return e;}
+function lines(s){return s.split(/\r?\n/).map(function(x){return x.trim();}).filter(Boolean);}
+function web(s){if(!/^https?:\/\/\S+$/i.test(s)){return false;}try{var u=new URL(s);return /^https?:$/.test(u.protocol)&&u.hostname.indexOf('.')>0;}catch(e){return false;}}
+function xml(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function notes(L,ok){var u=$('.tkn');u.textContent='';L.forEach(function(x){u.appendChild(mk('li',x));});if(!L.length&&ok){u.appendChild(mk('li',ok,'ok'));}}
+$$('[data-copy]').forEach(function(b){var was=b.textContent;b.addEventListener('click',function(){var p=$('.tkp'),done=function(t){b.textContent=t;setTimeout(function(){b.textContent=was;},1800);};
+function pick(){var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r);done('Selected, now copy');}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(p.textContent).then(function(){done('Copied');},pick);}else{pick();}});});
+function save(name,type,text){var a=document.createElement('a'),u=URL.createObjectURL(new Blob([text],{type:type}));a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},1000);}
+function full(v){v=v.trim();if(!v||/\s/.test(v)){return '';}if(!/^https?:\/\//i.test(v)){if(/^[a-z][a-z0-9+.-]*:(?!\d)/i.test(v)||v.charAt(0)==='/'){return '';}v='https://'+v;}try{var u=new URL(v);return u.hostname.indexOf('.')>0?u.href:'';}catch(e){return '';}}
+function first(v){var u=full(v);return u&&!/^https?:/i.test(v.trim())?u.replace(/^https:/,'http:'):u;}
+function words(L){return L.length<2?L.join(''):L.slice(0,-1).join(', ')+' and '+L[L.length-1];}
+function pick(n){var c=$('[name="'+n+'"]:checked');return c?c.value:'';}
+/* one page redirect for .htaccess: old address, new address, code -> {o:lines} or {bad:why} */
+function hop(from,to,code){var q='',p=from,t=to,i,d,ex,same,A='',Z=(to.match(/^https?:\/\/([^\/:?#]+)/i)||['',''])[1].toLowerCase().replace(/^www\./,'');if(/^https?:\/\//i.test(p)){try{d=new URL(p);A=d.hostname.replace(/^www\./,'');p=d.pathname+d.search;}catch(e){return {bad:'isn\u2019t a complete URL'};}}p=p.split('#')[0];
+if(p.charAt(0)!=='/'){return {bad:'needs to start with a slash, like /old-page'};}if(!/^(https?:\/\/[^\/\s]+\.[^\/\s]+|\/)/i.test(t)){return {bad:'needs a new URL that starts with https:// or a slash'};}
+i=p.indexOf('?');if(i>-1){q=p.slice(i+1);p=p.slice(0,i);}try{p=decodeURIComponent(p);}catch(e){}if(/["\r\n]/.test(p+q+t)){return {bad:'has a quote mark in it, so write that rule by hand'};}
+var tp=t.replace(/^https?:\/\/[^\/]+/i,'').split('#')[0],tq=tp.indexOf('?')>-1?tp.slice(tp.indexOf('?')+1):'';tp=tp.split('?')[0]||'/';try{tp=decodeURIComponent(tp);}catch(e){}var move=A&&Z&&A!==Z;if(tp===p&&tq===q&&!move){return {bad:'has the same page on both sides, so it can loop. For a move to another domain, write the old domain too'};}
+var bare=function(x){return x.replace(/\/+$/,'');},rx=function(x){return x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');};same=!move&&bare(tp)===bare(p);ex=same||/\.[a-z0-9]{1,5}$/i.test(p);
+var pat='^'+(p==='/'?'':ex?rx(p.slice(1)):rx(bare(p).slice(1))+'/?')+'$',o=[];if(move){o.push('RewriteCond %{HTTP_HOST} ^(www\\.)?'+rx(A)+'$ [NC]');}if(q){o.push('RewriteCond %{QUERY_STRING} "^'+rx(q)+'$"');}else if(tq&&same){o.push('RewriteCond %{QUERY_STRING} ^$');}
+o.push('RewriteRule '+(/\s/.test(pat)?'"'+pat+'"':pat)+' '+t.replace(/\s/g,'%20').replace(/[\\$%]/g,'\\$&')+' [R='+code+',L,NE'+(q?',QSD':'')+']');return {o:o};}
+/* our own server asks the site, one step at a time */
+function trace(u,ok,bad){var h=new URL(u).hostname;fetch('/api/trace',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({url:u})}).then(function(r){return r.json();}).then(function(j){if(j.error==='busy'){bad('That\u2019s a lot of checks in one minute. Wait a moment, or paste the curl output below.');}else if(j.error==='own'){bad('This tool can\u2019t check neova.app, because it runs there. Try another site.');}else if(j.error||!j.hops||!j.hops.length){bad('We couldn\u2019t check '+h+'. Check the URL, then try again.');}else if(j.hops.length===1&&j.end==='reach'){bad('We couldn\u2019t reach '+h+'. Check the URL, or paste the curl output below.');}else{ok(j);}}).catch(function(){bad('The check didn\u2019t work this time. Try again, or paste the curl output below.');});}
+/* curl -sIL output -> the same shape as trace() */
+function curl(t,start){var H=[],c=null,at=start||'';t.split(/\r?\n/).forEach(function(l){var m=l.match(/^\s*HTTP\/[\d.]+\s+(\d{3})/i),i;if(m){if(m[1].charAt(0)==='1'||/connection established/i.test(l)){c=null;return;}if(c&&c.to){at=c.to;}c={url:at,status:+m[1],headers:[]};H.push(c);return;}i=l.indexOf(':');if(!c||i<1||/^\s/.test(l)){return;}var k=l.slice(0,i).trim().toLowerCase(),v=l.slice(i+1).trim();c.headers.push([k,k==='set-cookie'?v.split('=')[0]:v]);if(k==='location'&&c.status>299&&c.status<400){try{c.to=at?new URL(v,at).href:v;}catch(e){c.to=v;}}});
+var s={},end='';H.forEach(function(h){if(h.url&&s[h.url]){end='loop';}s[h.url]=1;});if(!end&&H.length&&s[H[H.length-1].to]){end='loop';}return {hops:H,end:end};}
+/* the tags apps read for a link preview */
+function social(o){var L=[],a=function(k,n,v){if(v){L.push('<meta '+k+'="'+n+'" content="'+xml(v)+'">');}};a('property','og:type',o.type||'website');a('property','og:title',o.title);a('property','og:description',o.desc);a('property','og:url',o.url);a('property','og:site_name',o.site);a('property','og:image',o.image);if(o.image){a('property','og:image:alt',o.alt);}a('name','twitter:card',o.image?'summary_large_image':'summary');return L;}
+function V(id){var e=$('#'+id);return e?e.value.trim():'';}
+function on(id){var e=$('#'+id);return !!(e&&e.checked);}
+function put(t,hint){$('.tkp').textContent=t||hint;$$('[data-copy]').forEach(function(b){b.disabled=!t;});}
+function live(fn){var tm;root.addEventListener('input',function(){clearTimeout(tm);tm=setTimeout(fn,120);});root.addEventListener('change',function(){clearTimeout(tm);fn();});fn();}
+function redo(){root.dispatchEvent(new Event('change'));}
+/* drops empty values, and objects with nothing but a @type */
+function tidy(o){if(Array.isArray(o)){o=o.map(tidy).filter(function(x){return x!==undefined;});return o.length?o:undefined;}if(o&&typeof o==='object'){var r={},n=0;Object.keys(o).forEach(function(k){var v=tidy(o[k]);if(v!==undefined){r[k]=v;if(k!=='@type'&&k!=='@context'){n++;}}});return n?r:undefined;}return o===''||o===null||o===undefined?undefined:o;}
+function ld(o){var r=tidy(o);return r?'<script type="application/ld+json">\n'+JSON.stringify(r,null,2).replace(/</g,'\\u003c')+'\n<\/script>':'';}
+function link(v,name,N){if(v&&!web(v)){N.push(name+' needs to be a full URL that starts with https://.');}return v;}
+function links(v,N){var L=lines(v);L.forEach(function(q){if(!web(q)){N.push('\u201c'+clip(q)+'\u201d needs to be a full URL that starts with https://.');}});return L.length>1?L:L[0];}
+function stats(L){var b=$('.tkst');b.textContent='';L.forEach(function(x){var d=mk('div');d.appendChild(mk('b',x[0]));d.appendChild(mk('span',x[1]));b.appendChild(d);});}
+function table(sel,head,R){var t=$(sel),h,b;t.textContent='';t.hidden=!R.length;if(!R.length){return;}h=mk('tr');head.forEach(function(x){var c=mk('th',x);c.scope='col';h.appendChild(c);});t.appendChild(mk('thead')).appendChild(h);b=t.appendChild(mk('tbody'));R.forEach(function(r){var l=mk('tr');r.forEach(function(x){l.appendChild(mk('td',x));});b.appendChild(l);});}
+/* pasted HTML becomes text, one block per paragraph; plain text stays as it is */
+function plain(t){if(!/<\/[a-z][a-z0-9]*\s*>|<(p|br|div|li|img|hr)\b[^>]*>/i.test(t)){return t;}var d=new DOMParser().parseFromString(t,'text/html');$$('script,style,template,noscript,head',d).forEach(function(e){e.remove();});var tw=d.createTreeWalker(d.body,4),x;while((x=tw.nextNode())){if(!x.parentNode.closest('pre')){x.data=x.data.replace(/\s+/g,function(s){return /\n\s*\n/.test(s)?'\n\n':' ';});}}$$('td,th,button,option',d).forEach(function(e){e.append(' ');});$$('header,footer,main,nav,aside,figcaption,summary,pre,caption,p,div,li,h1,h2,h3,h4,h5,h6,tr,section,article,blockquote,dt,dd',d).forEach(function(e){e.append('\n\n');});$$('br',d).forEach(function(e){e.replaceWith('\n');});return d.body.textContent.replace(/[ \t]+/g,' ').replace(/ ?\n ?/g,'\n').replace(/\n{3,}/g,'\n\n').trim();}
+function wordsOf(t){if(/[\u3040-\u30ff\u3400-\u9fff\u0e00-\u0e7f]/.test(t)&&window.Intl&&Intl.Segmenter){return Array.from(new Intl.Segmenter(undefined,{granularity:'word'}).segment(t)).filter(function(s){return s.isWordLike;}).map(function(s){return s.segment;});}return t.split(/[\s\u2013\u2014]+/).filter(function(w){return /[\p{L}\p{N}]/u.test(w);});}
+function sentencesOf(t){var S=[],P;t.split(/\n+/).forEach(function(l){P='';l.split(/(?<=[.!?\u2026\u061f\u06d4\u0964\u0965]["'\u201d\u2019)\]]*)\s+|(?<=[\u3002\uff01\uff1f])/).forEach(function(s,i,a){P=P?P+' '+s:s;if(!(/(^|[\s(])No\.$/.test(P)&&/^\d/.test(a[i+1]||''))&&!/(^|[\s(])(Mr|Mrs|Ms|Dr|Prof|St|vs|e\.g|i\.e|Inc|Ltd|Co|approx|[A-Z])\.$/.test(P)){S.push(P);P='';}});if(P){S.push(P);}});return S.map(function(s){return s.trim();}).filter(function(s){return /[\p{L}\p{N}]/u.test(s);});}
+function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+function phrase(p,f){var cj=/[\u3040-\u30ff\u3400-\u9fff\u0e00-\u0e7f]/.test(p);return new RegExp((cj?'':'(?<![\\p{L}\\p{N}\\p{M}])')+p.trim().split(/\s+/).map(function(w){return esc(w).replace(/['\u2018\u2019]/g,"['\u2018\u2019]");}).join('\\s+')+(cj?'':'(?![\\p{L}\\p{N}\\p{M}])'),f||'giu');}
+function clip(s,n){n=n||70;return s.length>n?s.slice(0,n-1).trim()+'\u2026':s;}
+function num(n){return n.toLocaleString('en-US');}
+function say(n,one,many){return num(n)+' '+(n===1?one:many||one+'s');}
+/* repeated rows: rows('#qs',[[key,label,placeholder,long]],2,'Question') gives back a function that reads them */
+function rows(box,F,n,word){var b=$(box),bt=$('[data-add]');function count(){var K=Array.from(b.children);K.forEach(function(d,i){$('legend',d).textContent=word+' '+(i+1);var x=$('button',d);x.hidden=K.length<2;x.setAttribute('aria-label','Remove '+word.toLowerCase()+' '+(i+1));});}
+function add(){var d=mk('fieldset',null,'tkrow'),x;d.appendChild(mk('legend',''));F.forEach(function(f){var l=mk('label',null,'tkf'),i=mk(f[3]?'textarea':'input',null,'tki'+(f[3]?' tkarea':''));l.appendChild(mk('span',f[1]));i.setAttribute('data-k',f[0]);i.placeholder=f[2];if(f[0]==='url'){i.inputMode='url';}l.appendChild(i);d.appendChild(l);});x=mk('button','Remove','tkb s');x.type='button';x.addEventListener('click',function(){d.remove();count();bt.focus();redo();});d.appendChild(x);b.appendChild(d);count();return d;}
+while(n--){add();}bt.addEventListener('click',function(){$('.tki',add()).focus();});return function(){return Array.from(b.children).map(function(d){var o={};$$('[data-k]',d).forEach(function(i){o[i.getAttribute('data-k')]=i.value.trim();});return o;});};}
+/* two way converters: enc(text,notes) and dec(text,notes) */
+function conv(enc,dec,he,hd){var m='e';function go(){var t=$('#tx').value,N=[],r='';if(t){r=m==='e'?enc(t,N):dec(t,N);}$$('[data-only]').forEach(function(e){e.hidden=e.getAttribute('data-only')!==m;});if(t&&!r&&N.length){put('',N.shift());}else{put(r,m==='e'?he:hd);}notes(N);}$$('[data-m]').forEach(function(b){b.addEventListener('click',function(){m=b.getAttribute('data-m');$$('[data-m]').forEach(function(c){c.setAttribute('aria-pressed',String(c===b));});go();});});live(go);}
+/* opening hours, one line per group of days: Mo-Fr 09:00-17:00 or Tu,Th 16:00-20:00 */
+var DAY={Mo:'Monday',Tu:'Tuesday',We:'Wednesday',Th:'Thursday',Fr:'Friday',Sa:'Saturday',Su:'Sunday'},DK=Object.keys(DAY);
+function hours(v,N){var H=[];lines(v).forEach(function(x){var m=/^([a-z,\s-]+?)\s+([01]?\d|2[0-3]):([0-5]\d)\s*-\s*([01]?\d|2[0-4]):([0-5]\d)$/i.exec(x),d=[],bad=!m;if(m){m[1].replace(/\s+(?:to|thru|through)\s+|\s*-\s*/gi,'-').split(/[\s,]+(?:and\s+)?/).filter(Boolean).forEach(function(p){var r=p.trim().split(/\s*-\s*/).map(function(s){return DK.indexOf(s.slice(0,1).toUpperCase()+s.slice(1,2).toLowerCase());}),i;if(r.length>2||r.some(function(q){return q<0;})){bad=true;return;}for(i=r[0];;i=(i+1)%7){if(d.indexOf(DAY[DK[i]])<0){d.push(DAY[DK[i]]);}if(i===r[r.length-1]){break;}}});}
+if(bad||(m[4]==='24'&&m[5]!=='00')){N.push('We couldn\u2019t read these hours: \u201c'+x+'\u201d. Write them like Mo-Fr 09:00-17:00.');return;}H.push({'@type':'OpeningHoursSpecification',dayOfWeek:d.length>1?d:d[0],opens:('0'+m[2]).slice(-2)+':'+m[3],closes:m[4]==='24'?'23:59':('0'+m[4]).slice(-2)+':'+m[5]});});return H;}
+var SK=' a an and are as at be by can do does for from how i in is it my of on or the to what when where which who why with you your should vs versus '.split(' ');
+function stem(w){w=w.toLowerCase().replace(/[\u2019']s$/,'').replace(/[^\p{L}\p{N}]/gu,'');if(w.length>4){w=w.replace(/ies?$/,'y').replace(/(ss|sh|ch|x|z)es$/,'$1');}if(w.length>3){w=w.replace(/([^s])s$/,'$1');}if(w.length>5){w=w.replace(/(ing|ed)$/,'').replace(/([^aeiouls])\1$/,'$1');}return w.length>3?w.replace(/e$/,''):w;}
+$('#seed').addEventListener('click',function(){var k=V('tp').toLowerCase(),b=$('#ls');if(!k){$('#tph').textContent='Type a topic first.';$('#tp').focus();return;}$('#tph').textContent='';var have=lines(b.value);['what is '+k,k+' cost',k+' examples',k+' benefits',k+' mistakes',k+' alternatives',k+' checklist'].forEach(function(q){if(have.indexOf(q)<0){have.push(q);}});b.value=have.join('\n');redo();});
+live(function(){var t=plain($('#tx').value),L=lines($('#ls').value).filter(function(x,i,a){return a.indexOf(x)===i;}),R=[],C=[0,0,0],P,T={};if(!t.trim()||!L.length){stats([]);table('#t1',[],[]);notes(['Add your list and the page\u2019s text to see what\u2019s missing.']);return;}
+P=t.split(/\n+/).map(function(p){return wordsOf(p).map(stem);});P.forEach(function(p){p.forEach(function(w){T[' '+w]=1;});});
+L.forEach(function(q){var k=wordsOf(q).filter(function(w){return SK.indexOf(w.toLowerCase().replace(/[^\p{L}\p{N}]/gu,''))<0;}).map(stem).filter(Boolean),miss=[],s;if(!k.length){k=wordsOf(q).map(stem);}if(!k.length){return;}k.forEach(function(w){if(!T[' '+w]&&miss.indexOf(w)<0){miss.push(w);}});
+if(phrase(q.replace(/[?!.]+$/,''),'iu').test(t)||(!miss.length&&P.some(function(p){return k.every(function(w){return p.indexOf(w)>-1;});}))){s=2;}else if(!miss.length||(k.length>1&&miss.length<=k.length/3)){s=1;}else{s=0;}C[s]++;R.push([s,q,R.length]);});
+stats([[num(C[0]),'Missing'],[num(C[1]),'Partly covered'],[num(C[2]),'Covered']]);table('#t1',['Topic or query','On the page?'],R.sort(function(a,b){return a[0]-b[0]||a[2]-b[2];}).map(function(r){return [r[1],['No','Partly','Yes'][r[0]]];}));
+notes(['We match words, not meaning. A topic you cover in other words can still show up as missing.']);});
+})();
+</script>
+</body>
+</html>
