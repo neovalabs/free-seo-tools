@@ -1,15 +1,28 @@
 # Free SEO tools from Neova
 
-42 SEO tools that work in your browser. They're free and you don't need an account. Use them at [neova.app/tools](https://neova.app/tools), or take the code from the [tools](tools) folder.
+50 SEO tools that work in your browser. They're free and you don't need an account. Use them at [neova.app/tools](https://neova.app/tools), or take the code from the [tools](tools) folder.
 
-## Checkers
+## Page checkers
 
 | Tool | What it does |
 |---|---|
+| [Meta Tag and Open Graph Checker](https://neova.app/tools/meta-tag-checker) | Checks a page's title, description, canonical, Open Graph and X Card tags. |
 | [Redirect Checker](https://neova.app/tools/redirect-checker) | Shows every hop from a URL to the final page, with the status codes. Good for finding chains and loops. |
 | [HTTP Header Checker](https://neova.app/tools/http-header-checker) | Shows the headers a URL returns and explains the ones that matter for SEO, speed and security. |
-| [AI Crawler Checker](https://neova.app/tools/ai-crawler-checker) | Tests your robots.txt against 22 AI crawlers, including GPTBot, ClaudeBot and PerplexityBot. |
+| [Schema Validator](https://neova.app/tools/schema-validator) | Checks JSON-LD for broken code, and for fields Google requires or recommends. |
+| [Hreflang Checker](https://neova.app/tools/hreflang-checker) | Checks a page's language codes and URLs. Online, it also checks if the other versions link back. |
 | [Heading Checker](https://neova.app/tools/heading-checker) | Paste a page's HTML to see its H1 to H6 outline. Empty headings, repeated headings and skipped levels are marked. |
+
+## Crawling and indexing
+
+| Tool | What it does |
+|---|---|
+| [Noindex and Canonical Checker](https://neova.app/tools/noindex-checker) | Finds what can keep a page out of Google, such as a noindex tag or a canonical to another URL. |
+| [Robots.txt Tester](https://neova.app/tools/robots-txt-tester) | Shows if a crawler can open a page, and which line of robots.txt decides. |
+| [AI Crawler Checker](https://neova.app/tools/ai-crawler-checker) | Tests your robots.txt against 22 AI crawlers, including GPTBot, ClaudeBot and PerplexityBot. |
+| [XML Sitemap Checker](https://neova.app/tools/sitemap-checker) | Finds broken XML, wrong dates, duplicates and URLs on the wrong host. |
+| [llms.txt Checker](https://neova.app/tools/llms-txt-checker) | Checks that an llms.txt file follows the format. |
+| [Log File Analyzer](https://neova.app/tools/log-file-analyzer) | Shows which search and AI bots crawl your site and the errors they get. Your log file stays on your computer. |
 | [Google Update Checker](https://neova.app/tools/google-update-checker) | Enter the date your traffic dropped to see which search engine updates rolled out around then. Covers Google, Bing, Yandex, Baidu, Naver and Brave. |
 
 ## Content checkers
@@ -88,7 +101,7 @@
 
 Each tool is one HTML file with no dependencies. Download the `index.html` from its folder in [tools](tools) and open it in your browser.
 
-The redirect, header and AI crawler checkers use our server to fetch a URL, and that only works on neova.app. In your own copy, paste the curl output or the robots.txt instead.
+Checkers that take a URL use our server to fetch it, and that only works on neova.app. In your own copy, paste the HTML or the file instead. For the redirect and header checkers, paste the curl output.
 
 To check a whole site, try [Neova](https://neova.app/), our SEO crawler.
 
